@@ -26,7 +26,7 @@
    the hero quietly starts lying.
 
    MODELLED, and tested:
-     · the four chords and the four modes (idle, app, window, grid)
+     · the four shortcuts and the four modes (idle, app, window, grid)
      · opening selects the PREVIOUS item, so one press-and-release
        switches to the app you were just in
      · advance wraps both ways and never clamps
@@ -145,7 +145,7 @@
      representable on a believable desktop, so it is covered by a
      fixture in the tests rather than shipped in the hero. */
   var WINDOWS = [
-    { id: "sa1", app: "safari",   title: "Crossway — a window switcher for macOS", sketch: SKETCH.PAGE,  x: 6,  y: 12, w: 42, h: 56 },
+    { id: "sa1", app: "safari",   title: "Crossway, a window switcher for macOS",  sketch: SKETCH.PAGE,  x: 6,  y: 12, w: 42, h: 56 },
     /* A big Terminal window sits over the film: about a fifth of the
        film shows (its bottom band, where the skyline plays), so choosing
        it in the switcher visibly brings it forward. */
@@ -245,8 +245,8 @@
     CURRENT: "current",
   };
 
-  /* Which modifier owns a chord. The real app keeps ⌘ and ⌥ sessions
-     mutually exclusive; here a chord belonging to the other
+  /* Which modifier owns a shortcut. The real app keeps ⌘ and ⌥ sessions
+     mutually exclusive; here a shortcut belonging to the other
      modifier ends the open session and starts its own, which is the only
      reading that makes sense when the input is buttons. */
   var OWNER = { "cmd-tab": "cmd", "cmd-tick": "cmd", "opt-tab": "opt", "opt-tick": "opt" };
@@ -380,18 +380,18 @@
        recent instead. Both are right; they are simply different tools,
        and putting them side by side is the argument.
 
-     Exposé does not exist here at all. The option chords are inert, and
+     Exposé does not exist here at all. The option shortcuts are inert, and
      their buttons grey out rather than disappearing. */
-  function pressNative(state, chord, opts) {
+  function pressNative(state, shortcut, opts) {
     var reverse = !!(opts && opts.shift);
 
     /* No exposé without Crossway. */
-    if (chord === "opt-tab" || chord === "opt-tick") { return state; }
+    if (shortcut === "opt-tab" || shortcut === "opt-tick") { return state; }
 
-    if (chord === "cmd-tab") {
+    if (shortcut === "cmd-tab") {
       if (!state.apps.length) { return state; }
       var s = Object.assign({}, state);
-      s.nativeCycle = null;           /* a different chord ends the run */
+      s.nativeCycle = null;           /* a different shortcut ends the run */
       if (state.mode === MODE.APP) {
         s.appIndex = nextIndex(state.appIndex, state.apps.length, reverse);
         return s;
@@ -401,7 +401,7 @@
       return s;
     }
 
-    if (chord === "cmd-tick") {
+    if (shortcut === "cmd-tick") {
       if (!state.apps.length) { return state; }
       var appId = state.apps[0].id;
       var cycle = state.nativeCycle;
@@ -424,22 +424,22 @@
     return state;
   }
 
-  /* --- the chord table --------------------------------------------------- */
+  /* --- the shortcut table --------------------------------------------------- */
 
-  function press(state, chord, opts) {
+  function press(state, shortcut, opts) {
     var reverse = !!(opts && opts.shift);
-    if (!OWNER[chord]) { return state; }
-    if (!state.crosswayEnabled) { return pressNative(state, chord, opts); }
+    if (!OWNER[shortcut]) { return state; }
+    if (!state.crosswayEnabled) { return pressNative(state, shortcut, opts); }
 
-    /* A chord from the other modifier ends this session first. */
+    /* A shortcut from the other modifier ends this session first. */
     if (state.mode !== MODE.IDLE) {
       var openOwner = (state.mode === MODE.GRID) ? "opt" : "cmd";
-      if (OWNER[chord] !== openOwner) {
+      if (OWNER[shortcut] !== openOwner) {
         state = commit(state);
       }
     }
 
-    if (chord === "cmd-tab") {
+    if (shortcut === "cmd-tab") {
       if (state.mode === MODE.APP) {
         var a = Object.assign({}, state);
         a.appIndex = nextIndex(state.appIndex, state.apps.length, reverse);
@@ -458,7 +458,7 @@
       return openApp(state, reverse);
     }
 
-    if (chord === "cmd-tick") {
+    if (shortcut === "cmd-tick") {
       /* Descend from the app row into that app's windows. Silently
          refuses if the highlighted app has none — the session simply
          stays where it was rather than opening an empty strip. */
@@ -479,13 +479,13 @@
       return openWindow(state, reverse);
     }
 
-    if (chord === "opt-tab" || chord === "opt-tick") {
-      var scope = chord === "opt-tick" ? "app" : "all";
-      /* The OTHER grid's chord inside an open grid switches to that grid
+    if (shortcut === "opt-tab" || shortcut === "opt-tick") {
+      var scope = shortcut === "opt-tick" ? "app" : "all";
+      /* The OTHER grid's shortcut inside an open grid switches to that grid
          (⌥` in the all-windows grid shows the front app's windows, ⌥Tab
-         in the app's grid shows every window), and the same chord walks
+         in the app's grid shows every window), and the same shortcut walks
          the grid that is open. The app walks the open grid on either
-         chord; the demo parts from it on purpose so a visitor clicking
+         shortcut; the demo parts from it on purpose so a visitor clicking
          "All windows" then "App windows" sees the two features, not the
          same grid stepping on. */
       if (state.mode === MODE.GRID && state.gridScope === scope) {
@@ -711,7 +711,7 @@
   /* Quit, from the app's own menu: every window goes, minimized ones
      included, the app leaves the MRU and so every switcher surface, and
      any open session is abandoned rather than committed (the pointer is
-     on the menu bar, not on a chord). The next app in the MRU becomes
+     on the menu bar, not on a shortcut). The next app in the MRU becomes
      the active one, as on a Mac. */
   function quitApp(state, id) {
     if (!state.apps.some(function (a) { return a.id === id; })) { return state; }
@@ -726,7 +726,7 @@
 
   /* ---- the Dock's three verbs ----------------------------------------
      Each abandons any open session first, as a quit does: the pointer is
-     on the Dock, not on a chord. */
+     on the Dock, not on a shortcut. */
 
   /* Restore a minimized window: back on the desktop, in front, and its
      app active, exactly what clicking it in the Dock does. */
@@ -808,7 +808,7 @@
     var state = createState(fixtures || defaultFixtures());
     return {
       get state() { return state; },
-      press: function (chord, opts) { state = press(state, chord, opts); return state; },
+      press: function (shortcut, opts) { state = press(state, shortcut, opts); return state; },
       advance: function (opts) { state = advance(state, opts); return state; },
       escape: function () { state = escape(state); return state; },
       release: function () { state = commit(state); return state; },
@@ -1922,10 +1922,10 @@
     return {
       get state() { return stage.state; },
       _spoken: function () { return spoken; },
-      /* A chord closes the app menu, as Command-Tab does on a Mac: the
+      /* A shortcut closes the app menu, as Command-Tab does on a Mac: the
          demo's own taps included, which would otherwise run on under a
          menu the visitor left open. */
-      press: function (chord, o) { menuOpen = false; stage.press(chord, o); return settle(); },
+      press: function (shortcut, o) { menuOpen = false; stage.press(shortcut, o); return settle(); },
       advance: function (o) { stage.advance(o); return settle(); },
       escape: function () { lastCommit = null; stage.escape(); return settle(); },
       release: release,
@@ -1976,26 +1976,26 @@
   /* ====================================================================
      THE KEYS
 
-     macOS reserves these chords at the OS level, so pressing them for
+     macOS reserves these shortcuts at the OS level, so pressing them for
      real would switch the visitor's own apps rather than the demo's. So
-     the visitor clicks the CHORDS: four panes beside the screen, one per
-     chord, each drawing its two keys. A click on a pane is one more tap
+     the visitor clicks the SHORTCUTS: four panes beside the screen, one per
+     shortcut, each drawing its two keys. A click on a pane is one more tap
      of its key (Tab or backtick) with its modifier held: the modifier
      goes down first if it is not already, and stays down, and a pause
      after the last tap lets it go, which is what commits, exactly as
      releasing the real key does. Tapping repeatedly is what walks the
      switcher, so every click is one more tap. A held modifier plus a
-     tapped key is one press of that chord, and the reducer already
+     tapped key is one press of that shortcut, and the reducer already
      knows whether that opens, advances or descends, so this hands the
-     chord straight over rather than deciding for it.
+     shortcut straight over rather than deciding for it.
 
      Only one modifier is ever held. Holding the other lets the first go
-     first, so the new chord starts from rest.
+     first, so the new shortcut starts from rest.
 
      Without Crossway the ⌥ panes are unavailable: aria-disabled rather
      than the disabled attribute, deliberately, so they stay focusable;
      greyed rather than hidden, because a key you cannot have is the
-     pitch. The panes light the chord in effect, and say what the chord
+     pitch. The panes light the shortcut in effect, and say what the shortcut
      does in whichever world is on the screen.
      ==================================================================== */
   function wireKeys(rail, controller, o) {
@@ -2026,20 +2026,20 @@
     var groups = Array.prototype.filter.call(rail.querySelectorAll(".cw-group"), function (g) {
       return attr(g, "data-group") !== null && attr(g, "data-key") === null;
     });
-    var rows = Array.prototype.slice.call(rail.querySelectorAll("[data-chord]"));
+    var rows = Array.prototype.slice.call(rail.querySelectorAll("[data-shortcut]"));
     var held = null;      /* "cmd", "opt", or null: the modifier being held */
-    var last = null;      /* the chord the last tap made; see inEffect() */
+    var last = null;      /* the shortcut the last tap made; see inEffect() */
     var letGoHandle = null; /* the pause that lets a held modifier go */
-    /* The pane whose chord the held modifier is making: the one tapped
+    /* The pane whose shortcut the held modifier is making: the one tapped
        last. Only its modifier cap is drawn held; the box's other pane
        shares the modifier but was not pressed. */
     var holding = null;
 
     function native() { return !controller.state.crosswayEnabled; }
-    /* WHICH ROW LIGHTS: the chord in effect, read from the reducer's own
+    /* WHICH ROW LIGHTS: the shortcut in effect, read from the reducer's own
        state rather than from the last pane tapped. A tap inside an open
        session can change what is running or only advance it (⌥` in the
-       all-windows grid switches to the app's grid, the same chord again
+       all-windows grid switches to the app's grid, the same shortcut again
        walks it; the grid can also refuse to switch when the front app
        has no windows), so the reducer's mode and scope, not the tap,
        say which pane is in effect.
@@ -2047,7 +2047,7 @@
        backtick genuinely descends into window mode and Tab genuinely
        returns to the app row, and the mode says so.
 
-       Native's ⌘` is the one chord that leaves no session behind — the
+       Native's ⌘` is the one shortcut that leaves no session behind — the
        raise is the whole event — so there, and only there, the last tap
        is all there is to light. */
     function inEffect() {
@@ -2091,8 +2091,8 @@
              in a box whose modifier you cannot have would be a key that
              does nothing. */
           if (attr(b, "data-group") === "opt") { setAttr(b, "aria-disabled", off ? "true" : "false"); }
-          /* The pane that made the chord draws its modifier held: the
-             key stays down for as long as the chord does, moves with the
+          /* The pane that made the shortcut draws its modifier held: the
+             key stays down for as long as the shortcut does, moves with the
              next tap to the pane that makes it, and comes up when the
              pause lets it go. */
           cls(b, "is-holding", held !== null && b === holding);
@@ -2103,12 +2103,12 @@
       });
       var lit = inEffect();
       rows.forEach(function (r) {
-        cls(r, "is-active", attr(r, "data-chord") === lit);
+        cls(r, "is-active", attr(r, "data-shortcut") === lit);
         /* That frame is the row's one mark: a held modifier does not
            mark its rows "ready", so the frame says only which command
            is in effect. */
         cls(r, "is-off", off && attr(r, "data-crossway-only") === "1");
-        /* The ⌘ sentences say what the chord does in the world on the
+        /* The ⌘ sentences say what the shortcut does in the world on the
            screen. */
         var what = r.querySelector ? r.querySelector(".cw-legend-what") : null;
         var alt = attr(r, "data-what-native");
@@ -2117,7 +2117,7 @@
     }
 
     /* A tapped key goes down for a beat and comes back up, which is the
-       only feedback that a second tap of the same chord did anything.
+       only feedback that a second tap of the same shortcut did anything.
        The class goes on the pane, whose key cap it presses. The timer
        lives on the element: with a Tab in each group, a timer keyed by
        name would let one strike lift the other.
@@ -2178,10 +2178,10 @@
       sync();
     }
 
-    /* Tap a key: one more press of the held modifier's chord. With no
-       modifier held there is no chord, and only the cap moves.
+    /* Tap a key: one more press of the held modifier's shortcut. With no
+       modifier held there is no shortcut, and only the cap moves.
 
-       A GROUP's key is a tap of that group's chord: if its
+       A GROUP's key is a tap of that group's shortcut: if its
        modifier is not the one held, it goes down first, letting the
        other go as holding it by hand would, so the first click on any
        pane does something on the screen. A group whose modifier is
@@ -2197,9 +2197,9 @@
       strike(capFor(k, held));
       if (held === null) { return; }
       holding = capFor(k, held);
-      var chord = held + "-" + k;
-      controller.press(chord, { shift: !!(e && e.shiftKey) });
-      last = chord;
+      var shortcut = held + "-" + k;
+      controller.press(shortcut, { shift: !!(e && e.shiftKey) });
+      last = shortcut;
       sync();
     }
 
@@ -2552,7 +2552,7 @@
      .cw-screen[data-blur] rules), the one place the radii are written. */
   var BLUR_NAMES = ["None", "Light", "Medium", "Heavy"];
 
-  /* Options are not chords: they change what the switcher may REACH, or
+  /* Options are not shortcuts: they change what the switcher may REACH, or
      how it looks, rather than driving it. One handler for all of them,
      keyed by data-option, so a third option needs no new wiring. */
   function wireOptions(root, controller, screen, onAct) {
@@ -2678,8 +2678,8 @@
      THE AUTOMATIC DEMO
 
      Left alone, the demo demonstrates itself: an autopilot taps the
-     same chords a visitor clicks, at a visitor's pace (a little uneven,
-     as a hand is), through eleven scenes that use all four chords. It
+     same shortcuts a visitor clicks, at a visitor's pace (a little uneven,
+     as a hand is), through eleven scenes that use all four shortcuts. It
      opens on the film: ⌘Tab along the row to QuickTime, its tile seen
      playing, and letting go brings the mostly hidden window forward.
      Then ⌘` brings ONE Terminal window forward and leaves the others as
@@ -2696,7 +2696,7 @@
      left the desktop rearranged.
 
      macOS Native has its own nine (DEMO_SCENES_NATIVE, below): the
-     system has no ⌥ chords and no strip to read, so those scenes are
+     system has no ⌥ shortcuts and no strip to read, so those scenes are
      ⌘ alone and their targets name the window left IN FRONT rather
      than a selection. The switch chooses which loop runs, and flipping
      it between scenes starts the other from ITS first scene, since a
@@ -3162,7 +3162,7 @@
     var proxy = {
       get state() { return current.controller.state; },
       get stage() { return current.controller.stage; },
-      press: function (chord, o) { return current.controller.press(chord, o); },
+      press: function (shortcut, o) { return current.controller.press(shortcut, o); },
       release: function () { return current.controller.release(); },
       escape: function () { return current.controller.escape(); },
       setCrosswayEnabled: function (on) { return current.controller.setCrosswayEnabled(on); },
@@ -3213,7 +3213,7 @@
     var toggle = wireToggle(opts.toggle, proxy, function (crossway) {
       options.sync();
       markMode(crossway);
-      /* A session open on a chord the other mode does not have must not
+      /* A session open on a shortcut the other mode does not have must not
          survive the flip, so it is abandoned rather than committed. */
       keys.clear();
     });
