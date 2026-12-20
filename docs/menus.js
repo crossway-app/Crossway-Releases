@@ -871,8 +871,11 @@
     if (!built() || e.type !== "click") { return; }
     var t = e.target;
     var a = closestEl(t, "a.menu-item");
-    /* Enter and Space click with no detail; a tap carries its own type. */
-    var type = e.detail === 0 ? "" : (e.pointerType || lastType || "mouse");
+    /* Enter and Space click with no detail; otherwise the type is the
+       press's. Never the click's own: Safari on iOS (18.2 and later) calls
+       a tap's click "mouse" though its press said "touch" (WebKit bug
+       282988), so every tap on the bar did nothing. */
+    var type = e.detail === 0 ? "" : (lastType || "mouse");
     if (a && nav.contains(a)) {
       if (a === passThrough) { passThrough = null; return; }
       if (e.button !== 0 || modified(e)) { return; }     /* a new tab or window: the browser's */
