@@ -12,9 +12,9 @@
 <meta property="og:description" content="A fast and powerful window switcher for macOS. Free, signed &amp; notarized, records nothing.">
 <meta property="og:url" content="https://crosswayapp.com/">
 <!-- The card's own tags (og:image and its type, size and alt) are
-     written into every page at once by scripts/render-social-card.mjs:
+     written into every page at once by the social card renderer:
      re-run it when the hero changes, rather than editing them here. -->
-<meta property="og:image" content="https://crosswayapp.com/assets/social-card-1b4af3a9.jpg">
+<meta property="og:image" content="https://crosswayapp.com/assets/social-card-2f2e9038.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +30,7 @@
 <script>(function(){function go(){var h=location.hash;if(h==="#readme"||h==="#contact")location.replace(h.slice(1)+"/")}go();addEventListener("hashchange",go)})()</script>
 <link rel="preload" href="assets/ChicagoFLF.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app-row.css">
 <script src="menus.js"></script>
 <script src="night.js" defer></script>
 <script src="copy.js" defer></script>
@@ -112,7 +113,7 @@
       <!-- Two ways in, stacked: download it yourself, or hand the line
            below to a coding agent.
 
-           The string is the published bootstrap URL, and SKILL.md at the
+           The string is the root page's published URL, and SKILL.md at the
            site root is GENERATED, so this literal has to keep matching
            that output path. Never hand-edit SKILL.md itself.
 
@@ -301,12 +302,12 @@
              per settled state, spoken only when it changes. -->
         <p id="cw-status" class="sr-only" role="status" aria-live="polite"></p>
       </div>
-        <!-- The keys. macOS reserves these chords at the OS level, so
+        <!-- The keys. macOS reserves these shortcuts at the OS level, so
              pressing them for real would switch the visitor's own apps
-             rather than the demo's. So the visitor clicks the CHORDS
-             instead: each of the four panes names a chord, draws its two
+             rather than the demo's. So the visitor clicks the SHORTCUTS
+             instead: each of the four panes names a shortcut, draws its two
              keys and says what it does, and a click on it taps that
-             chord, putting its modifier down first; a pause lets it go,
+             shortcut, putting its modifier down first; a pause lets it go,
              which is what commits. The pane in effect lights, and the ⌥
              box greys as one without Crossway, because a key you cannot
              have is the pitch. The glyphs are drawn at one weight: as
@@ -334,34 +335,34 @@
                with its name on the line.
 
                The four PANES are the keys. Each pane is one button that
-               taps its chord: data-key is the key it taps and data-group
+               taps its shortcut: data-key is the key it taps and data-group
                the modifier that goes down first if it is not already
                (wireKeys), and a pause after the last tap lets the
                modifier go, which is what commits.
 
-               Each pane draws its chord as two FULL keycaps, the
+               Each pane draws its shortcut as two FULL keycaps, the
                modifier and the key, each printed as its real key is:
                the symbol at the top right and the name at the bottom
                left, backtick's two symbols stacked. A click presses the
                key's cap; the modifier's stays down while it is held. The
                caps are art (aria-hidden): the button's name is the
-               pane's own, and its description is the chord in words
+               pane's own, and its description is the shortcut in words
                (a hidden line, "Command-Tab.") and then its sentence, so
                a screen reader hears which keys a pane teaches. -->
           <fieldset class="cw-group" data-group="cmd">
             <legend class="cw-group-label">View applications</legend>
             <ol class="cw-legend">
-              <li data-chord="cmd-tab" data-what="Switch apps and see their&nbsp;windows." data-what-native="Switch apps. No window previews.">
-                <button type="button" class="cw-chord" data-key="tab" data-group="cmd" aria-labelledby="cw-name-cmd-tab" aria-describedby="cw-keys-cmd-tab cw-what-cmd-tab">
-                  <span class="cw-chord-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-cmd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg><span class="cw-cap-word">command</span></span><span class="cw-cap cw-cap-key cw-cap-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 7l5 5-5 5M20 5v14"/></svg><span class="cw-cap-word">tab</span></span></span>
+              <li data-shortcut="cmd-tab" data-what="Switch apps and see their&nbsp;windows." data-what-native="Switch apps. No window previews.">
+                <button type="button" class="cw-shortcut" data-key="tab" data-group="cmd" aria-labelledby="cw-name-cmd-tab" aria-describedby="cw-keys-cmd-tab cw-what-cmd-tab">
+                  <span class="cw-shortcut-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-cmd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg><span class="cw-cap-word">command</span></span><span class="cw-cap cw-cap-key cw-cap-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 7l5 5-5 5M20 5v14"/></svg><span class="cw-cap-word">tab</span></span></span>
                   <span class="sr-only" id="cw-keys-cmd-tab">Command-Tab.</span>
                   <span class="cw-legend-name" id="cw-name-cmd-tab">Switch apps</span>
                   <span class="cw-legend-what" id="cw-what-cmd-tab">Switch apps and see their&nbsp;windows.</span>
                 </button>
               </li>
-              <li data-chord="cmd-tick" data-what="Move between the windows of one app." data-what-native="Cycle front app's windows. No previews.">
-                <button type="button" class="cw-chord" data-key="tick" data-group="cmd" aria-labelledby="cw-name-cmd-tick" aria-describedby="cw-keys-cmd-tick cw-what-cmd-tick">
-                  <span class="cw-chord-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-cmd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg><span class="cw-cap-word">command</span></span><span class="cw-cap cw-cap-key cw-cap-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.45c1.125-1.65 2.25-1.65 3.375 0s2.25 1.65 3.375 0 2.25-1.65 2.25-1.65M11.1 16.95l2.25 2.25"/></svg></span></span>
+              <li data-shortcut="cmd-tick" data-what="Move between the windows of one app." data-what-native="Cycle front app's windows. No previews.">
+                <button type="button" class="cw-shortcut" data-key="tick" data-group="cmd" aria-labelledby="cw-name-cmd-tick" aria-describedby="cw-keys-cmd-tick cw-what-cmd-tick">
+                  <span class="cw-shortcut-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-cmd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg><span class="cw-cap-word">command</span></span><span class="cw-cap cw-cap-key cw-cap-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.45c1.125-1.65 2.25-1.65 3.375 0s2.25 1.65 3.375 0 2.25-1.65 2.25-1.65M11.1 16.95l2.25 2.25"/></svg></span></span>
                   <span class="sr-only" id="cw-keys-cmd-tick">Command-backtick.</span>
                   <span class="cw-legend-name" id="cw-name-cmd-tick">Switch windows</span>
                   <span class="cw-legend-what" id="cw-what-cmd-tick">Move between the windows of one app.</span>
@@ -372,17 +373,17 @@
           <fieldset class="cw-group" data-group="opt" data-crossway-only="1">
             <legend class="cw-group-label">View windows</legend>
             <ol class="cw-legend">
-              <li data-chord="opt-tab" data-crossway-only="1">
-                <button type="button" class="cw-chord" data-key="tab" data-group="opt" aria-labelledby="cw-name-opt-tab" aria-describedby="cw-keys-opt-tab cw-what-opt-tab">
-                  <span class="cw-chord-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-opt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6l6 14h6M14 5h7"/></svg><span class="cw-cap-word">option</span></span><span class="cw-cap cw-cap-key cw-cap-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 7l5 5-5 5M20 5v14"/></svg><span class="cw-cap-word">tab</span></span></span>
+              <li data-shortcut="opt-tab" data-crossway-only="1">
+                <button type="button" class="cw-shortcut" data-key="tab" data-group="opt" aria-labelledby="cw-name-opt-tab" aria-describedby="cw-keys-opt-tab cw-what-opt-tab">
+                  <span class="cw-shortcut-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-opt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6l6 14h6M14 5h7"/></svg><span class="cw-cap-word">option</span></span><span class="cw-cap cw-cap-key cw-cap-tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 7l5 5-5 5M20 5v14"/></svg><span class="cw-cap-word">tab</span></span></span>
                   <span class="sr-only" id="cw-keys-opt-tab">Option-Tab.</span>
                   <span class="cw-legend-name" id="cw-name-opt-tab">All windows</span>
                   <span class="cw-legend-what" id="cw-what-opt-tab">Every open window on one grid.</span>
                 </button>
               </li>
-              <li data-chord="opt-tick" data-crossway-only="1">
-                <button type="button" class="cw-chord" data-key="tick" data-group="opt" aria-labelledby="cw-name-opt-tick" aria-describedby="cw-keys-opt-tick cw-what-opt-tick">
-                  <span class="cw-chord-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-opt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6l6 14h6M14 5h7"/></svg><span class="cw-cap-word">option</span></span><span class="cw-cap cw-cap-key cw-cap-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.45c1.125-1.65 2.25-1.65 3.375 0s2.25 1.65 3.375 0 2.25-1.65 2.25-1.65M11.1 16.95l2.25 2.25"/></svg></span></span>
+              <li data-shortcut="opt-tick" data-crossway-only="1">
+                <button type="button" class="cw-shortcut" data-key="tick" data-group="opt" aria-labelledby="cw-name-opt-tick" aria-describedby="cw-keys-opt-tick cw-what-opt-tick">
+                  <span class="cw-shortcut-caps" aria-hidden="true"><span class="cw-cap cw-cap-mod cw-cap-opt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6l6 14h6M14 5h7"/></svg><span class="cw-cap-word">option</span></span><span class="cw-cap cw-cap-key cw-cap-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6.45c1.125-1.65 2.25-1.65 3.375 0s2.25 1.65 3.375 0 2.25-1.65 2.25-1.65M11.1 16.95l2.25 2.25"/></svg></span></span>
                   <span class="sr-only" id="cw-keys-opt-tick">Option-backtick.</span>
                   <span class="cw-legend-name" id="cw-name-opt-tick">App windows</span>
                   <span class="cw-legend-what" id="cw-what-opt-tick">The front app's windows on one grid.</span>
@@ -444,8 +445,8 @@
                glides it between icons with a CSS transform -->
           <rect class="demo-selector" x="63" y="5" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
           <!-- window previews: one pre-rendered strip per app, aligned
-               to the panel's left edge like the real app; only the
-               selected app's strip is shown -->
+               to the panel's left edge (the real app's Left alignment);
+               only the selected app's strip is shown -->
           <g class="demo-strip" data-app="0">
             <use href="#mwA" x="12" y="46"/>
             <!-- movie: the sky cycle: sunrise, sunset, then the moon. -->
@@ -1199,10 +1200,11 @@
       </div>
       <!-- Donations take one method, a Stripe Payment Link (Apple Pay
            + Google Pay, checkout on Stripe's page). Re-pointing platforms
-           later means changing ONLY this href; the app and FUNDING.yml
-           link to /donate/, never directly.
+           later means changing this href; FUNDING.yml links to /donate/,
+           and the app opens this same Stripe link directly, so the app
+           changes only with a release.
            If this link is ever recreated: Managed Payments must stay
-           OFF — it takes over payment methods and statement descriptors,
+           OFF: it takes over payment methods and statement descriptors,
            adds 3.5%, does not support donations, and overrides the
            dashboard settings meant to govern those.
            Also keep custom text/fields OFF the link: they suppress the
@@ -1224,7 +1226,7 @@
       &ensp;·&ensp;
       <a href="contact/">Contact</a>
     </p>
-    <p class="fineprint">© 2026 Crossway&ensp;·&ensp;Version 2.0&ensp;·&ensp;No analytics on this page.</p>
+    <p class="fineprint">© 2026 Crossway&ensp;·&ensp;Version 2.1&ensp;·&ensp;No analytics on this page.</p>
   </footer>
 
 </main>
