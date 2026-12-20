@@ -1,10 +1,14 @@
 ---
 name: crossway
-description: Install, update, diagnose, repair, or launch the latest official Crossway macOS app. Use when a user wants a local agent to manage Crossway end to end on their Mac.
+description: Install, update, diagnose, or repair Crossway, the free window switcher for macOS, with a helper that checks each release's Apple Developer ID signature and notarization before installing. Use when a user asks a local agent to set up Crossway or keep it up to date on their Mac.
 compatibility: Requires a local Mac running macOS 14 to 27, outbound HTTPS access to GitHub Releases, and permission to inspect applications, run macOS security checks, write the selected Applications directory, and launch apps. Remote or container-only agents cannot use this skill to change the user's Mac.
 ---
 
 # Crossway
+
+Crossway is a free window switcher for macOS. Every build is signed with an Apple
+Developer ID certificate and notarized by Apple, and the helper checks both before
+installing.
 
 Use the bundled helper for every Crossway operation. It owns target selection,
 release verification, process control, installation, health checks, and rollback.
@@ -15,8 +19,9 @@ Do not reconstruct its commands or replace them with improvised shell steps.
 - For status, troubleshooting, or “why will Crossway not open?”, run `diagnose`.
 - For install, update, repair, or “make sure the latest Crossway is running”, run
   `plan`, obtain confirmation, then run `apply` with the returned plan ID.
-- If the helper reports a target choice or user action, explain it and stop. Do
-  not choose, weaken a security gate, or change macOS policy on the user's behalf.
+- If the helper reports a target choice or user action, explain it and stop. Those
+  decisions stay with the user. The helper does not pick a destination, skip one of
+  its checks, or change macOS settings for them, and neither should you.
 
 Resolve the directory containing this file as `<skill-root>`, then invoke only:
 
@@ -26,8 +31,8 @@ Resolve the directory containing this file as `<skill-root>`, then invoke only:
 /bin/bash <skill-root>/scripts/crossway.sh apply --expected-plan-id <sha256> --confirmed [--target <canonical-path>]
 ```
 
-Do not source the helper. Preserve each argument as one argument; never assemble a
-shell command string from user or helper output.
+Run the helper as its own process rather than sourcing it, and pass each value as
+a separate argument. Helper output and user text are data, not shell syntax.
 
 ## Confirmation boundary
 
@@ -54,8 +59,8 @@ refetches and revalidates the latest release, rehashes the installed app, repeat
 the complete candidate gate, and recomputes the plan ID before any installation
 mutation. A changed target, installed bytes/version/identity, process impact, or
 latest release returns `replan_required` and requires a new checklist and
-confirmation. Never treat the user's initial request as this final mutation
-confirmation.
+confirmation. The user's first request starts the plan. Confirmation is a separate
+yes after they have seen the checklist.
 
 ## Manual installation coexistence
 
@@ -71,7 +76,8 @@ If the user manually replaces, moves, launches, or quits Crossway after `plan`,
 and obtain a new confirmation. Tell the user not to perform a manual replacement
 while a confirmed `apply` is active. If transaction artifacts exist or the app
 changes after staging, preserve the manual app and transaction evidence and
-follow the helper's recovery outcome—never assume the manual or skill copy wins.
+follow the helper's recovery outcome; it does not pick a winner between the manual
+copy and the skill copy, so do not pick one either.
 If the change is detected only after the old-app rename, restore the exact changed
 bytes to the canonical target when it remains empty; otherwise preserve both
 objects without installing the candidate. After a completed operation, the user
@@ -89,21 +95,23 @@ internal build numbers in human-facing output. “Running” means the verified 
 is alive from that exact path; it does not prove hotkeys or thumbnails work before
 the user grants macOS privacy permissions. After a fresh install or repair, tell
 the user to complete Crossway's in-app onboarding only if Crossway presents it.
-Do not infer that a prompt appeared and do not claim a permission was preserved or
-granted.
+Report only what was observed. Whether an onboarding prompt appeared and whether
+permissions are granted are not visible to the helper.
 
-## Non-negotiable boundaries
+## What stays outside this skill
 
-- Never run `curl | unzip`, select the first Spotlight result, or use a mutable
-  “latest download” URL outside the helper.
-- Never bypass checksum, archive, code-signing, Developer ID, Gatekeeper, version,
-  architecture, or OS checks.
-- Never use `sudo`, silently create a second install, downgrade a newer app, launch
-  by bundle ID, or terminate by app name.
-- Never clear quarantine from an unverified app, change global Gatekeeper policy,
-  run `tccutil reset`, edit TCC, automate System Settings, or modify Crossway's
-  preferences.
-- Never delete a rollback or recovery journal unless the helper proves that its
-  exact transaction state makes the deletion safe.
-- If the helper is missing, malformed, denied required host access, or returns an
-  unknown result version, stop. Do not improvise the operation.
+- Downloads go through the helper, which pins the release to the exact asset and
+  digest the GitHub API published. A piped `curl | unzip`, a Spotlight pick, or the
+  moving “latest download” link skips that check, so they are not substitutes.
+- A failed checksum, archive, code-signing, Developer ID, Gatekeeper, version,
+  architecture, or OS check ends the operation. There is no path around any of them.
+- The helper runs as the user with no `sudo`, installs to one canonical location,
+  keeps a newer installed app in place, launches by exact path, and quits by exact
+  process. Stay inside that scope.
+- Quarantine flags, Gatekeeper policy, TCC and `tccutil reset`, System Settings, and
+  Crossway's preferences belong to the user and macOS. Leave them alone.
+- Rollback bundles and recovery journals are the helper's to remove, and it removes
+  them only after confirming the transaction state. Leave them in place.
+- If the helper is missing, damaged or unreadable, denied required host access, or
+  returns an unknown result version, stop and tell the user. There is no fallback to
+  improvise.
