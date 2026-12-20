@@ -3108,9 +3108,10 @@ html:not(.hacker) .cw-screen::after {
 /* ---- the exposé grid ------------------------------------------------- */
 
 /* A PANE, not a full-bleed wash: the exposé is its own window floating
-   over the desktop, inset from the screen edges and rounded, the way
-   Mission Control is. It carries no app-icon row — the grid is the whole
-   of the content. */
+   over an undimmed desktop, in the switcher's own glass, border and
+   corner, as the app draws it since 2.1. It hugs its rows: as wide as
+   the widest, never more than 86% of the screen (the app's cap, which
+   stage.js reads here to break the rows), and the rows are centred. */
 .cw-grid {
   position: absolute;
   left: 0;
@@ -3123,23 +3124,12 @@ html:not(.hacker) .cw-screen::after {
   /* As with the app panel, DOM identity does not require a resident paint
      surface. The grid is expensive only while there is a grid to see. */
   display: none;
-  align-content: center;
-  justify-content: center;
-  /* Content-sized and SNUG, never a full-bleed wash. The exposé is an
-     ordinary panel floating over an UNDIMMED desktop — nothing in
-     Crossway ever dims the screen, and a dark scrim is the signature of
-     the Mission Control it is offered as an alternative to. Three
-     windows is a small three-column slab, not a curtain. The bound is
-     92%, which only a full row of six on the smallest screens ever
-     reaches: see
-     --cw-tile-w. */
-  max-width: 92%;
+  flex-direction: column;
+  align-items: center;
+  max-width: 86%;
   max-height: 82%;
-  gap: 4px;
-  padding: 8px;
-  /* Columns are set per render: min(count, 6) of a FIXED tile width, so
-     three windows are three normal tiles rather than three enormous
-     ones, and a short last row sits left inside a centred block. */
+  gap: var(--cw-ggap-y);
+  padding: var(--cw-pane-pad);
   border-radius: 16px;
   /* the same frost as the panel */
   background: color-mix(in srgb, var(--scr-paper) 74%, transparent);
@@ -3149,8 +3139,10 @@ html:not(.hacker) .cw-screen::after {
   backdrop-filter: blur(22px) saturate(160%);
 }
 .cw-grid.is-open {
-  display: grid;
+  display: flex;
 }
+.cw-grow { display: flex; justify-content: center; gap: var(--cw-ggap-x); }
+
 /* The copy of an open pane or exposé that is left to fade when
    Interactive mode puts the demo away (fadeAway in stage.js): shown as
    the open one was, out of the pointer's way, without the frost (the
@@ -3160,8 +3152,8 @@ html:not(.hacker) .cw-screen::after {
    otherwise start a transition of its own on every frame of the copy's
    life. The fade itself is a Web Animation, which these rules do not
    touch. */
-.cw-panel.cw-ghost { display: flex; }
-.cw-grid.cw-ghost { display: grid; }
+.cw-panel.cw-ghost,
+.cw-grid.cw-ghost { display: flex; }
 .cw-ghost {
   pointer-events: none;
   -webkit-backdrop-filter: none;
@@ -3170,57 +3162,58 @@ html:not(.hacker) .cw-screen::after {
 .cw-ghost,
 .cw-ghost * { transition: none !important; animation: none !important; }
 
-/* min-width: 0 or the title's own min-content width props the column
-   open and the grid overflows the screen it is drawn inside. */
-.cw-gcell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cw-gcell {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cw-wash-out) + var(--cw-tile-gap));
+}
 
-/* The SLOT — transparent and unstroked, exactly as in the strip. */
+/* The SLOT, the window's own shape at the grid's one height: stage.js
+   sets its width from the window's aspect. Transparent and unstroked, as
+   in the strip. */
 .cw-gshot {
   position: relative;
-  /* Landscape, like the windows it stands for. A fixed height would make
-     the tiles portrait the moment the columns get narrower. WIDTH is
-     explicit so the slot is a definite box: the miniature inside sizes
-     itself as a percentage of it, and against an indefinite parent that
-     percentage silently becomes "as big as my content". */
-  width: var(--cw-tile-w);
   height: var(--cw-tile-h);
   display: grid;
   place-items: center;
   container-type: inline-size;
 }
 
-/* The app mark: BOTTOM-LEFT of the thumbnail, inset, floating on the
-   picture (28pt square, radius 6, 6pt in from the leading and bottom
-   edges in the app itself). It is the only thing on this surface that
-   says which app a window belongs to, which is what makes "this app's
-   windows" visibly one app and "all windows" visibly several. Drawn a
-   little larger than true scale, as all the chrome on this screen is, or
-   it would be four pixels wide.
+/* The footer: the app's icon at the picture's left edge, the title
+   centred on the tile while it fits, pushed right only as far as clears
+   the icon, and cut short once it cannot fit, as the app lays it out.
+   The two spacers share the free room evenly, and the left one is never
+   narrower than the icon and its gap. */
+.cw-gfoot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--cw-gicon);
+  /* As wide as the picture, whatever the title: a width of its own would
+     widen the tile to fit the whole title. */
+  width: 0;
+  min-width: 100%;
+}
+.cw-gfoot::before,
+.cw-gfoot::after { content: ""; flex: 1 1 0; }
+.cw-gfoot::before { min-width: calc(var(--cw-gicon) * 19 / 16); }
 
-   Sized from the TILE, not the screen: the mark sits inside .cw-gshot,
-   which is a container, so cqw here is a hundredth of the tile. Written
-   against the screen it would sit at its 12px floor on every screen,
-   never growing with the switcher. 18.33% of the tile is 22px on the
-   120px tile of a screen up to 1102px and 27.5px on the 150px tile of
-   the biggest, about the app's own ratio (28pt on a 150pt tile). The box
-   and the glyph are one number. */
+/* The app's icon, beside the title (32pt with a 7pt corner in the app).
+   It is the only thing on this surface that says which app a window
+   belongs to, which is what makes "this app's windows" visibly one app
+   and "all windows" visibly several. */
 .cw-gbadge {
   position: absolute;
-  left: 4px;
-  bottom: 4px;
-  /* Above the miniature, which is z-index 1: the mark floats ON the
-     picture, as it does in the app. */
-  z-index: 2;
-  width: clamp(12px, 18.33cqw, 27.5px);
-  height: clamp(12px, 18.33cqw, 27.5px);
-  border-radius: 4px;
-  /* A hairline only — the app draws no shadow under this icon. But a
-     pale mark on a pale thumbnail is as good as no mark, and it carries
-     the whole "which app is this" question. */
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--scr-ink) 35%, transparent);
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--cw-gicon);
+  height: var(--cw-gicon);
+  border-radius: calc(var(--cw-gicon) * 7 / 32);
 }
 .cw-gbadge .cw-appicon {
-  font-size: clamp(12px, 18.33cqw, 27.5px);   /* one number resizes the whole glyph; the box's number */
+  font-size: var(--cw-gicon);   /* one number resizes the whole glyph; the box's number */
 }
 
 /* The Dock badge rides the corner of that icon, exactly as it does on
@@ -3264,8 +3257,10 @@ html:not(.hacker) .cw-screen::after {
 }
 
 .cw-gtitle {
+  flex: 0 1 auto;
+  min-width: 0;
   font-family: var(--font-body);
-  font-size: clamp(8px, 1.3cqw, clamp(11px, 0.998cqw, 13.75px));
+  font-size: var(--cw-gtitle);
   line-height: 1.2;
   text-align: center;
   overflow: hidden;
@@ -3727,13 +3722,8 @@ html:not(.hacker) .cw-screen::after {
 }
 html.menus { --cw-fold-overhead: var(--menubar-clearance); }   /* the measured bar (pull-down menus) */
 
-/* One exposé tile. Six of these plus their gutters is the pane's inner
-   width, which is how the app arrives at ~6 per row. */
+/* The window previews' sizes, the strip's and the exposé's. */
 :root {
-  /* Sized so the busiest app's windows all FIT the pane at the narrowest
-     screen the hero draws. The pane grows to its content and stops at the
-     screen; anything wider is silently clipped, which looks like windows
-     going missing. */
   /* A share of the SCREEN, bounded. The screen is 388px wide at one
      viewport and 578px at another, so a fixed tile fits at one and
      spills at the other; the app in turn holds its tiles between 150pt
@@ -3752,21 +3742,23 @@ html.menus { --cw-fold-overhead: var(--menubar-clearance); }   /* the measured b
      at most. Nothing changes on a screen up to 1102px.
      The window previews, strip and exposé alike, are then a FIFTH larger
      again than that, because at the row's scale they read small beside
-     the app row: every term of these four tokens carries that 1.2x, the
-     floors aside. The exposé's share of the screen has one more bound, the
-     room for a row of six: six tiles and their five 4px gaps inside the
-     pane's 8px padding, in a pane of at most 92% of the screen, so a
-     tile is never wider than (92% - 36px) / 6. Above a ~640px screen
-     that never binds; below it the tile is as large as a full row
-     allows (the phone's, with its 5px gaps, is set below). */
-  --cw-tile-w: clamp(40px, min(14.4cqw, calc(15.333cqw - 6px)), clamp(120px, 10.889cqw, 150px));
+     the app row: every term of these tokens carries that 1.2x, the
+     floors aside. */
   --cw-strip-w: clamp(64.8px, 18.6cqw, clamp(158.4px, 14.374cqw, 198px));
+  /* The exposé's one tile height, at which each tile takes its window's
+     shape (stage.js). On the app's 163pt picture its pictures sit 22pt
+     apart across, and a footer 18pt above the next row's pictures. */
+  --cw-tile-h: clamp(25px, 9cqw, clamp(75px, 6.806cqw, 93.75px));
+  --cw-ggap-x: calc(var(--cw-tile-h) * 22 / 163);
+  --cw-ggap-y: calc(var(--cw-tile-h) * 18 / 163);
+  /* An exposé tile's title, and its app icon at twice its size. */
+  --cw-gtitle: clamp(8px, 1.3cqw, clamp(11px, 0.998cqw, 13.75px));
+  --cw-gicon: calc(var(--cw-gtitle) * 2);
   /* 16:10, matching TILE_ASPECT in stage.js — keep the two in step.
      Stated as an explicit HEIGHT rather than an aspect-ratio: a ratio
      does not contribute to an ancestor's intrinsic height in Chrome, so
      the fold's 1fr row measured its contents as zero and the strip
      opened to nothing. */
-  --cw-tile-h: clamp(25px, min(9cqw, calc(9.583cqw - 3.75px)), clamp(75px, 6.806cqw, 93.75px));
   --cw-strip-h: clamp(40.5px, 11.625cqw, clamp(99px, 8.984cqw, 123.75px));
   --cw-strip-gap: 8px;
   /* A tile and its caption, and the gap between them. Declared here
@@ -5152,8 +5144,6 @@ html.retro #demo { display: none; }
   .cw-menu-mark { margin-right: 0; }
   .cw-menu-date { display: none; }        /* a phone's bar has no room for it */
 
-  /* The exposé gets bigger cells against fewer of them. */
-  .cw-grid { gap: 5px; padding: 8px; }
   :root { --cw-strip-gap: 5px; }
 
   /* Panel tiles likewise, and BOTH dimensions go on the tokens rather
@@ -5170,12 +5160,6 @@ html.retro #demo { display: none; }
      one-window app against 171px on a two-window one). The reservation is the whole
      reason that token exists. */
   :root { --cw-strip-w: 88.8px; --cw-strip-h: 55.5px; }
-  /* The exposé's row-of-six bound again, at the phone's 5px gaps:
-     (92% - 41px) / 6. */
-  :root {
-    --cw-tile-w: clamp(40px, min(14.4cqw, calc(15.333cqw - 6.833px)), 120px);
-    --cw-tile-h: clamp(25px, min(9cqw, calc(9.583cqw - 4.271px)), 75px);
-  }
 }
 
 /* ---- the screen's cursors: the monitor's own --------------------------
