@@ -13,9 +13,9 @@ CROSSWAY_RESULT_V1 outcome=<value> action=<value> target=<value> version=<value>
 
 All keys always appear in that order. Values use UTF-8 percent encoding: bytes in
 `A-Z a-z 0-9 . _ ~ -` appear literally and every other byte is `%HH` with uppercase
-hexadecimal digits. Empty values are written as an empty string after `=`. Treat
-decoded values as data only; never pass a decoded value to `eval`, source it, or
-reparse it as shell syntax. Human diagnostics go to stderr and are not part of the
+hexadecimal digits. Empty values are written as an empty string after `=`. Decoded
+values are plain data to read, show, and compare. They are not input for `eval`,
+`source`, or shell parsing. Human diagnostics go to stderr and are not part of the
 machine contract.
 
 `version` is a marketing version suitable for the user. `release` and `plan_id`
@@ -54,24 +54,25 @@ selection decision.
 
 Read-only `diagnose` reports a `diagnosis` field without downloading a release,
 changing quarantine, weakening Gatekeeper, launching or quitting an app, or
-reading or resetting TCC. Root-cause order is fail-closed: wrong identity;
-damaged running identity; broken seal; missing or unwritable target; host OS or
-architecture; then the Gatekeeper verdict. Gatekeeper text distinguishes hard
-AppSandbox quarantine, App-Store-only policy, likely lost ticket or staple
-evidence, and generic notarization rejection. Tool or sandbox denial is
-`host_capability_required`, not an app verdict. A locally valid app is
+reading or resetting TCC. Root causes are reported in a fixed order, most serious
+first: wrong identity; damaged running identity; broken seal; missing or unwritable
+target; host OS or architecture; then the Gatekeeper verdict. Gatekeeper text
+distinguishes hard AppSandbox quarantine, App-Store-only policy, likely lost
+ticket or staple evidence, and generic notarization rejection. Tool or sandbox
+denial is `host_capability_required`, not an app verdict. A locally valid app is
 `healthy_version_unchecked`; permission state remains `not_observable`.
 
-Any running same-bundle process outside a canonical, non-symlinked target—or whose
-executable is not inside that exact bundle—is `unsafe_running_copy`. The user must
-quit it before the helper launches or replaces Crossway. A wrong-identity occupant
-is preserved and becomes `user_action_required`; it is never overwritten.
+A Crossway process running from somewhere other than a canonical, non-symlinked
+target, or whose executable is not inside that exact bundle, is reported as
+`unsafe_running_copy`. The helper stops and does not launch or replace Crossway
+until the user has quit it. A wrong-identity occupant is left in place and becomes
+`user_action_required`; the helper does not overwrite it.
 
 An app installed manually at a canonical target is ordinary installed state; the
 helper requires no receipt or prior skill operation. A manual install at both
 canonical targets remains an explicit target choice, and a manually launched copy
 outside them remains an unsafe running copy. These rules are based only on current
-path, bytes, identity, version, and process evidence—not installation history.
+path, bytes, identity, version, and process evidence, not installation history.
 
 ## Verified confirmation plans
 
@@ -89,7 +90,7 @@ fingerprint, installed marketing and internal build version, installed designate
 requirement, selected release tag and asset digest/size, canonical-install count,
 candidate marketing/internal build version and CDHash, pinned candidate requirement,
 minimum OS, architecture evidence, and exact process impact. Those internal fields
-may contain build data; agents must not repeat them in human-facing output.
+may contain build data, so keep them out of what the user sees.
 
 `apply` requires both `--expected-plan-id <sha256>` and `--confirmed`. Before any
 installation mutation it performs the same target inspection, fresh latest-release
@@ -206,7 +207,7 @@ artifact preserved.
 | 10 | A fresh user decision is required | `confirmation_required`, `target_choice_required`, `replan_required` |
 | 20 | The user or host must act | `user_action_required`, `host_capability_required`, `unsafe_running_copy`, `target_not_writable`, `app_refused_quit`, `tcc_setup_may_be_required` |
 | 30 | Official release data was unavailable | `source_unavailable`, `github_rate_limited`, `download_failed` |
-| 40 | A fail-closed release/security gate rejected the operation | `release_rejected`, `archive_rejected`, `signature_rejected`, `notarization_rejected`, `incompatible_os`, `downgrade_refused` |
+| 40 | A release or security check did not pass, so the operation stopped | `release_rejected`, `archive_rejected`, `signature_rejected`, `notarization_rejected`, `incompatible_os`, `downgrade_refused` |
 | 50 | Installation failed and the prior app was restored | `install_failed_rolled_back` |
 | 51 | Automatic restoration could not be proved | `recovery_required` |
 | 60 | Another transaction owns the target | `busy` |
@@ -220,22 +221,24 @@ encoding are `internal_invariant_failed`. Stop without attempting a replacement.
   for explicit confirmation. Invoke `apply` only with the returned target and plan
   ID.
 - `target_choice_required`: show only the safe canonical choices reported by the
-  helper and ask the user to select one. Never choose from diagnostic Spotlight
-  matches.
+  helper and ask the user to select one. Spotlight matches are shown for
+  information only and are not among the choices.
 - `replan_required`: discard the prior checklist and plan ID, run `plan` again,
   show the changed checklist, and obtain a new confirmation.
 - `host_capability_required`: request only the host access named in `detail`, then
   retry the same read-only or confirmed command. Do not reinterpret denial as a
   passed or failed app-security check.
 - `user_action_required`, `unsafe_running_copy`, `app_refused_quit`, or
-  `target_not_writable`: state the exact action from `detail` and stop. Do not use
-  sudo, kill a different process, or choose a second destination.
+  `target_not_writable`: state the exact action from `detail` and stop. Those
+  outcomes are for the user to resolve. Elevated privileges, a different process,
+  or a second destination are outside the helper's scope.
 - `tcc_setup_may_be_required`: the verified app is installed and running, but the
   user may need to complete Crossway's onboarding. Do not automate System Settings
   or claim the grants are present.
 - Any exit 30 or 40 outcome: stop without installation mutation. Retrying a
-  transient exit 30 once is reasonable; never retry or bypass exit 40 as if it were
-  transient.
+  transient exit 30 once is reasonable. Exit 40 means a release or security check
+  did not pass; report it as a rejection rather than retrying it the way a
+  transient exit 30 can be retried.
 - `install_failed_rolled_back`: report that the latest app did not pass install or
   launch health and that the prior app was restored. This is not success.
 - `recovery_required`: preserve every path named in `detail`, do not delete or move
