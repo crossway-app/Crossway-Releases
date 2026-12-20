@@ -377,9 +377,9 @@ html.hacker .cw-cap {
    is under the finger (the pressed rule's three triggers), and a glow on
    one and not another would be the same gap in the terminal that the
    colour was in the body face. */
-html.hacker .cw-chord.is-struck .cw-cap-key,
-html.hacker .cw-chord.is-holding .cw-cap-mod,
-html.hacker .cw-chord:not([aria-disabled="true"]):active .cw-cap { text-shadow: none; }
+html.hacker .cw-shortcut.is-struck .cw-cap-key,
+html.hacker .cw-shortcut.is-holding .cw-cap-mod,
+html.hacker .cw-shortcut:not([aria-disabled="true"]):active .cw-cap { text-shadow: none; }
 
 /* Selection needs no colours of its own: it is already inverse video
    from the tokens, a phosphor block with the ground punched out of it,
@@ -1482,7 +1482,7 @@ html.hacker .menubar a.menu-download:active { text-shadow: none; }
      1512-wide laptop the screen grows from 812 to about 960px wide
      before the fold, not the column, bounds it. A custom property, since
      the home page's grid derives its columns from it and the social
-     card's renderer (scripts/lib/social-card.mjs) reads it. */
+     card's renderer reads it. */
   --desk-max: 1480px;
   max-width: var(--desk-max);
   margin: 0 auto;
@@ -1513,8 +1513,11 @@ html.hacker .menubar a.menu-download:active { text-shadow: none; }
    would scroll the page sideways by its width. The middle column stops
    where the padded .desktop's content does on every other page, at
    --desk-max less a gutter each side, so the demo keeps exactly the
-   width it has there. Where the window is narrower the middle column
-   gives way first, and the gutters keep their width.
+   width it has there, except on a window tall enough for a wider
+   display: there the column widens until the display beside the keys
+   window is as wide as the fold allows (--desk-wide), so no band is
+   left under the menu bar. Where the window is narrower the middle
+   column gives way first, and the gutters keep their width.
 
    Every item is placed by name, the lattice by line: auto-placement
    would put the windows after the lattice's rows rather than over them.
@@ -1524,7 +1527,8 @@ html.hacker .menubar a.menu-download:active { text-shadow: none; }
   max-width: none;
   padding-left: 0;
   padding-right: 0;
-  grid-template-columns: minmax(var(--desk-gutter), 1fr) minmax(0, calc(var(--desk-max) - 2 * var(--desk-gutter))) minmax(var(--desk-gutter), 1fr);
+  --desk-wide: max(var(--desk-max), calc((100svh - var(--cw-fold-overhead)) * var(--cw-aspect) * var(--cw-fold-fit) + var(--cw-keys-w) + var(--cw-keys-gap) + 2 * var(--desk-gutter)));
+  grid-template-columns: minmax(var(--desk-gutter), 1fr) minmax(0, calc(var(--desk-wide) - 2 * var(--desk-gutter))) minmax(var(--desk-gutter), 1fr);
   grid-template-areas: ". lede ." ". demo ." ". privacy ." ". donate ." ". footer .";
   column-gap: 0;
   /* The room under the footer holds the cats (cat.js), who rest and walk
@@ -2718,14 +2722,13 @@ html:not(.hacker) .cw-screen::after {
 .cw-approw {
   display: flex;
   justify-content: center;
-  gap: calc(var(--cw-icon) * 0.074);
+  gap: var(--cw-app-gap);
 }
 
-/* Cell = icon x 1.11, as the app has it. At 58px around a 30px icon the
-   row is icons adrift in whitespace; the real row is dense. */
+/* The row's proportions are in app-row.css. */
 .cw-app {
   position: relative;
-  width: calc(var(--cw-icon) * 1.11);
+  width: var(--cw-app-w);
   padding: var(--cw-app-pad) 0 var(--cw-app-pad-bottom);
   border-radius: 11px;
   display: flex;
@@ -2734,9 +2737,9 @@ html:not(.hacker) .cw-screen::after {
   gap: 4px;
   background: transparent;
 }
-/* A squircle wash BEHIND THE ICON, 3pt inside its box on every side —
-   not a pill wrapping the icon and its label together. The label gets no
-   background at all; it only fades in.
+/* A squircle wash BEHIND THE ICON, centred on it, not a pill wrapping
+   the icon and its label together. The label gets no background at all;
+   it only fades in.
 
    Drawn on EVERY cell and shown on the selected one, rather than drawn
    on the selected one: a pseudo-element that comes into existence with
@@ -2752,7 +2755,7 @@ html:not(.hacker) .cw-screen::after {
   width: var(--cw-wash);
   height: var(--cw-wash);
   margin-left: calc(var(--cw-wash) / -2);
-  border-radius: calc(var(--cw-icon) * 0.222);
+  border-radius: var(--cw-wash-r);
   background: color-mix(in srgb, var(--scr-ink) var(--cw-sel-app), transparent);
 }
 .cw-app.is-sel::before { opacity: 1; }
@@ -2978,17 +2981,6 @@ html:not(.hacker) .cw-screen::after {
 @media (prefers-reduced-motion: no-preference) {
   .cw-strip-fold { transition: max-height 200ms ease-out, opacity 140ms ease-out; }
   .cw-strip-fold.is-dropped { transition: max-height 280ms ease-out, opacity 200ms ease-out; }
-  /* The row's own selection, at the app's own cell-highlight timing
-     (0.12s, ease-out). The duration on .cw-app alone does nothing: its
-     background is transparent in every state of Crossway's own row, and
-     the wash is the ::before below. A pseudo-element created and
-     destroyed with the class cannot transition, so the ring and the
-     label would pop while the strip animates; the wash is always there
-     and only its opacity moves, so a tab is continuous from the icon
-     down. */
-  .cw-app { transition: background-color 120ms ease-out; }
-  .cw-app::before { transition: opacity 120ms ease-out; }
-  .cw-app-name { transition: opacity 120ms ease-out, color 120ms ease-out; }
 }
 
 /* ---- the miniature window -------------------------------------------
@@ -3360,75 +3352,8 @@ html:not(.hacker) .cw-screen::after {
 }
 
 /* ---- the system switcher, for the Crossway-off comparison -----------
-   Suggestive, never traced. The proportions and behaviour are macOS's —
-   a wide dark slab, big icons, and the highlighted app named beneath the
-   row rather than every app labelled — but it is drawn in this page's
-   own tokens and is not a copy of Apple's HUD.
-
-   The markup is the same as Crossway's panel; only these rules differ,
-   which is exactly the point. What separates the two is not decoration:
-   Crossway names every app and can drop a strip of that app's windows,
-   the system switcher does neither. */
-
-/* Everything here is a multiple of the icon, which is itself a share of
-   the screen. Pinned in px the cell would stay 66px wide while the icon
-   it held shrank to 25px, and the name would centre inside that cell
-   rather than under the panel. */
-.cw-panel.is-native {
-  gap: 0;
-  padding: calc(var(--cw-icon) * 0.35)
-           calc(var(--cw-icon) * 0.39)
-           calc(var(--cw-icon) * 0.62);
-  border-radius: calc(var(--cw-icon) * 0.44);
-  /* The dark HUD it is, and on the same terms: near-opaque. */
-  background: color-mix(in srgb, var(--scr-ink) 88%, transparent);
-  /* No frost ring: the paper hairline inverts to a dark line inside the
-     light HUD at night. The HUD keeps only the depth shadow. */
-  box-shadow: 0 24px 60px color-mix(in srgb, var(--scr-shade) 26%, transparent);
-  border-color: color-mix(in srgb, var(--scr-paper) 18%, transparent);
-}
-.cw-panel.is-native .cw-approw { gap: calc(var(--cw-icon) * 0.22); }
-
-.cw-panel.is-native .cw-app {
-  width: calc(var(--cw-icon) * 1.45);
-  padding: calc(var(--cw-icon) * 0.13);
-  border-radius: calc(var(--cw-icon) * 0.3);
-  /* STATIC, so the name below positions against the panel rather than
-     against one 66px cell — which is where macOS puts it, and why it
-     may be wider than any single icon. */
-  position: static;
-}
-.cw-panel.is-native .cw-app.is-sel {
-  background: color-mix(in srgb, var(--scr-paper) 26%, transparent);
-}
-/* The system switcher fills the whole cell rather than washing the icon,
-   so Crossway's squircle behind the icon has no business here. Said of
-   every cell, not just the selected one: the wash is drawn on all of
-   them (it fades rather than pops), so taking it off the selected
-   one alone would leave four invisible squircles in the HUD. */
-.cw-panel.is-native .cw-app::before { content: none; }
-
-/* Only the highlighted app is named, and the name sits centred under the
-   ROW — the single clearest tell that this is the system's switcher and
-   not Crossway's. */
-.cw-panel.is-native .cw-app-name { display: none; }
-.cw-panel.is-native .cw-app.is-sel .cw-app-name {
-  display: block;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--cw-icon) * 0.2);
-  margin: 0;
-  transform: none;
-  opacity: 1;
-  white-space: nowrap;
-  font-size: clamp(8px, 2.1cqw, clamp(13px, 1.180cqw, 16.25px));
-  text-align: center;
-  color: var(--scr-paper);
-}
-
-/* And it never has a strip to drop. */
-.cw-panel.is-native .cw-strip-fold { display: none; }
+   Its rules are app-row.css's, since it draws at the app row's
+   proportions and is held with it (releases-repo/HOLD). */
 
 /* ---- the display ----------------------------------------------------
    A display, drawn as a manual would have drawn it: paper, the page's
@@ -3513,7 +3438,7 @@ html:not(.hacker) .cw-screen::after {
 
 /* ---- the keys -------------------------------------------------------
    The window beside the display: one line that says to click, and the
-   four chords as panes, each drawing its two keys as keycaps in the
+   four shortcuts as panes, each drawing its two keys as keycaps in the
    page's own chip idiom (paper, ink line, a solid bottom shadow) over
    its name and what it does. The panes are real buttons: focusable,
    announced, driven by pointer and keyboard alike. */
@@ -3580,20 +3505,11 @@ html:not(.hacker) .cw-screen::after {
   initial-value: 0;
 }
 .cw-stage {
-  /* The keys window beside the display, and the air between them. Its
-     panes stand one a row there, and 440px is what the widest keys (76px)
-     need beside "Switch windows" on one line, with the box and the
-     window around them. */
-  --cw-keys-w: 440px;
-  --cw-keys-gap: 28px;
   /* The inset a clip keeps on a side where the window's shadows must
      show. The page's own soft shadow reaches 56px below the window and
      34px to its sides; the inset leaves room for a deeper one, up to
      84px below. */
   --cw-shadow-clip: -96px;
-  /* The drawing's proportions, 326 x 231.5, which turn a height into the
-     display's width and back. */
-  --cw-aspect: calc(326 / 231.5);
   /* The widest the display may be for the whole demo to stand in one
      screen: the viewport's height less what stands around the display
      (--cw-fold-overhead), as a width, at --cw-fold-fit of it, and never
@@ -3797,6 +3713,18 @@ html:not(.hacker) .cw-screen::after {
    the width does (the interactive view on most laptops), nothing
    moves. */
 :root { --cw-fold-overhead: 52px; --cw-fold-fit: 0.95; }
+:root {
+  /* The keys window beside the display, and the air between them. Its
+     panes stand one a row there, and 440px holds the widest keys and
+     every name on one line in the column beside them, with the box and
+     the window around them. On :root, since the home page's grid
+     (.desktop.home) sizes its column from them too. */
+  --cw-keys-w: 440px;
+  --cw-keys-gap: 28px;
+  /* The drawing's proportions, 326 x 231.5, which turn a height into the
+     display's width and back. */
+  --cw-aspect: calc(326 / 231.5);
+}
 html.menus { --cw-fold-overhead: var(--menubar-clearance); }   /* the measured bar (pull-down menus) */
 
 /* One exposé tile. Six of these plus their gutters is the pane's inner
@@ -3870,22 +3798,11 @@ html.menus { --cw-fold-overhead: var(--menubar-clearance); }   /* the measured b
      behind an app icon, stronger behind a window thumbnail. */
   --cw-sel-app: 22.5%;
   --cw-sel-win: 35%;
-  /* The app row, at the app's own proportions: the icon is 90% of its
-     cell (108 in 120), not half of it. */
   /* A share of the screen, not a fixed size. Pinned in px the app row is
      10% of a 422px screen and 14% of a 311px one, so the switcher's
      share of the display changes with the browser window, which reads as
-     inconsistent. The app draws its icons at 108pt on a 1440pt display,
-     about 7.5%. */
+     inconsistent. */
   --cw-icon: clamp(28px, 10.5cqw, clamp(64px, 5.808cqw, 80px));
-  --cw-wash: clamp(26.4px, 9.91cqw, clamp(60.4px, 5.481cqw, 75.5px));          /* icon x 0.944 */
-  /* Everything in the app row is a multiple of the icon, which is
-     itself a share of the screen. Left in fixed px the padding and the
-     gutter would be a different fraction of the row at every screen
-     size, which makes the spacing look arbitrary. The app's own
-     proportions: a 108pt icon in a 120x160 cell, 8pt between cells. */
-  --cw-app-pad: calc(var(--cw-icon) * 0.2);
-  --cw-app-pad-bottom: calc(var(--cw-icon) * 0.34);
   /* The pane's own padding is a share of the screen too, or it is a
      bigger fraction of a small screen than of a large one. */
   --cw-pane-pad: clamp(9px, 2.4cqw, clamp(20px, 1.815cqw, 25px));
@@ -3960,7 +3877,7 @@ html.menus { --cw-fold-overhead: var(--menubar-clearance); }   /* the measured b
 /* Two groups, two boxes, one per command family — the upper controls
    applications, the lower controls windows: the group box of the era, a
    hairline frame with its name sitting on the line. Each holds its two
-   chords as two panes, each pane its own key, so the box IS the
+   shortcuts as two panes, each pane its own key, so the box IS the
    instruction. */
 .cw-group {
   margin: 0;
@@ -4020,7 +3937,7 @@ html.hacker .cw-click-to-tap { font-family: var(--font-mono); font-size: 0.875re
    height. The page's chip idiom (paper, ink line, a solid bottom shadow)
    at a size you would press, and the legend its real key carries: the
    symbol at the top right, the name at the bottom left. Each pane draws
-   its chord as two of these, the modifier and the key. They are ART
+   its shortcut as two of these, the modifier and the key. They are ART
    inside the pane's button, which is
    what takes the click; the unit is the legend's (--cw-u, below). */
 .cw-cap {
@@ -4082,7 +3999,7 @@ html.hacker .cw-click-to-tap { font-family: var(--font-mono); font-size: 0.875re
   position: absolute;
   left: calc(var(--cw-u) * 0.14); bottom: calc(var(--cw-u) * 0.13);
   font-family: var(--font-body);
-  font-size: max(0.625rem, calc(var(--cw-u) * 0.2));   /* 10px on the smallest (48px) key, where 11 leaves "command" 1.5px from its edge; 11px from a 55px key up */
+  font-size: var(--cw-cap-word);
   line-height: 1;
   letter-spacing: 0.01em;
 }
@@ -4103,15 +4020,15 @@ html.hacker .cw-click-to-tap { font-family: var(--font-mono); font-size: 0.875re
    A tapped key is dark for one beat (STRIKE_MS) and comes back up: a
    click on a pane strikes its KEY cap (the engine puts is-struck on the
    pane). The pane's MODIFIER cap is held down the same way for as long
-   as the chord it made is (is-holding on that pane only, never on the
+   as the shortcut it made is (is-holding on that pane only, never on the
    box's other pane), and comes up when the pause lets it go, which is
    when the switcher commits. And both caps
    go down the moment the pointer (or Space) does, while the pane is
    :active, so the key follows the finger rather than waiting for the
    release that the click is. */
-.cw-chord.is-struck .cw-cap-key,
-.cw-chord.is-holding .cw-cap-mod,
-.cw-chord:not([aria-disabled="true"]):active .cw-cap {
+.cw-shortcut.is-struck .cw-cap-key,
+.cw-shortcut.is-holding .cw-cap-mod,
+.cw-shortcut:not([aria-disabled="true"]):active .cw-cap {
   transform: translateY(3px);
   box-shadow: 0 1px 0 0 var(--ink);
   background: var(--cw-press);
@@ -4125,21 +4042,24 @@ html.hacker .cw-click-to-tap { font-family: var(--font-mono); font-size: 0.875re
      70ms fall puts the dark at the bottom of the stroke rather than
      across it, which is what makes the press read as a press and not as
      a swatch changing colour. */
-  .cw-chord.is-struck .cw-cap-key,
-  .cw-chord.is-holding .cw-cap-mod,
-  .cw-chord:not([aria-disabled="true"]):active .cw-cap { transition: transform 70ms ease, box-shadow 70ms ease, background-color 70ms ease 65ms, color 70ms ease 65ms; }
+  .cw-shortcut.is-struck .cw-cap-key,
+  .cw-shortcut.is-holding .cw-cap-mod,
+  .cw-shortcut:not([aria-disabled="true"]):active .cw-cap { transition: transform 70ms ease, box-shadow 70ms ease, background-color 70ms ease 65ms, color 70ms ease 65ms; }
 }
 
-/* The legend: two chords per group, each a PANE that is the key you
+/* The legend: two shortcuts per group, each a PANE that is the key you
    click: its two keycaps, its name and one sentence of what it buys you.
    The pane in effect wears the settings box's own frame and shadow,
    square-cornered: the page's idiom for a plane rather than a button.
    The cap unit, --cw-u, is the legend's, and each layout sets it: never
    smaller than 48px. Beside the display each pane is a row of its own
-   and the unit runs from 50px to 76px with the window's height (the
+   and the unit runs from 50px to 60px with the window's height (the
    SHORTCUT ROWS block below); stacked under the display it is 60px, and
-   48 on a phone, where two panes share a row. */
+   48 on a phone, where two panes share a row. --cw-cap-word is the size
+   of the words printed on the keys, which the terminal's names never
+   fall under. */
 .cw-legend {
+  --cw-cap-word: max(0.625rem, calc(var(--cw-u) * 0.2));   /* 10px on the smallest (48px) key, where 11 leaves "command" 1.5px from its edge; 11px from a 55px key up */
   list-style: none;
   margin: 0;
   padding: 0;
@@ -4166,7 +4086,7 @@ html.hacker .cw-click-to-tap { font-family: var(--font-mono); font-size: 0.875re
   display: flex;
   border: var(--border) solid transparent;
 }
-.cw-chord {
+.cw-shortcut {
   -webkit-appearance: none;
   appearance: none;
   display: grid;
@@ -4196,19 +4116,19 @@ html.hacker .cw-click-to-tap { font-family: var(--font-mono); font-size: 0.875re
    paper between it and the box's frame: in 7px it would end a pixel
    inside that frame, a blue and black double rule, and beside the
    display it would run through the frame under the lower pane. */
-.cw-chord:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
-/* The chord's two caps, side by side, over the name. The row reserves
+.cw-shortcut:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
+/* The shortcut's two caps, side by side, over the name. The row reserves
    the caps' 4px shadow, so the name below is measured from what shows,
    and a pressed cap, 3px lower for a beat, still clears it. */
-.cw-chord-caps {
+.cw-shortcut-caps {
   display: flex;
   gap: 6px;
   padding-bottom: 4px;
   margin-bottom: 3px;
 }
 /* Off without Crossway (the ⌥ panes): nothing to press. */
-.cw-chord[aria-disabled="true"] { cursor: default; pointer-events: none; }
-/* ONE mark on a row: the chord in effect wears an ink frame lifted on
+.cw-shortcut[aria-disabled="true"] { cursor: default; pointer-events: none; }
+/* ONE mark on a row: the shortcut in effect wears an ink frame lifted on
    its hard shadow, the page's own word for the thing in hand, and that
    is all. No border around the other panes: only the activated command
    is marked, which is the simpler read. The hard shadow is what keeps that mark feeling
@@ -4241,8 +4161,8 @@ html.hacker .cw-click-to-tap { font-family: var(--font-mono); font-size: 0.875re
 @media (hover: hover) {
   .cw-legend li:not(.is-active):not(.is-off):hover::after { opacity: 1; }
   /* A cap already down (the struck key, the held modifier) stays down. */
-  .cw-legend li:not(.is-off):hover .cw-chord:not(.is-struck):not(:active) .cw-cap-key,
-  .cw-legend li:not(.is-off):hover .cw-chord:not(:active):not(.is-holding) .cw-cap-mod {
+  .cw-legend li:not(.is-off):hover .cw-shortcut:not(.is-struck):not(:active) .cw-cap-key,
+  .cw-legend li:not(.is-off):hover .cw-shortcut:not(:active):not(.is-holding) .cw-cap-mod {
     transform: translateY(1.5px);
     box-shadow: 0 2.5px 0 0 var(--ink);
     background: color-mix(in srgb, var(--ink) 10%, var(--paper));
@@ -4323,15 +4243,16 @@ html.hacker .cw-legend-what { font-size: clamp(0.8125rem, calc(1.2 * var(--cw-de
 /* Part of the same step down: under the display the terminal's panes
    keep a pixel less over their caps (6px against 7). Beside the display
    the SHORTCUT ROWS block sets the top and the bottom in every face. */
-html.hacker .cw-chord { padding-top: 6px; }
-html.hacker .cw-legend-name { font-size: clamp(0.875rem, calc(1.6 * var(--cw-dens) + 3px), 16px); }
+html.hacker .cw-shortcut { padding-top: 6px; }
+/* A pane's name is never set smaller than the words on its keys. */
+html.hacker .cw-legend-name { font-size: max(var(--cw-cap-word), clamp(0.875rem, calc(1.6 * var(--cw-dens) + 3px), 16px)); }
 /* SHORTCUT ROWS, beside the display: the content grows into spare
    height rather than stretching frames or leaving it blank. One pane a
    row, its keys and its name on one line and its
-   sentence under both, full width. The keys grow with the window's
-   height, from 50px at the smallest window to 76px, the widest at which
-   "Switch windows" and "Switch apps" still set their names on one line
-   beside them in the ~357px pane, and reach it at a ~630px window.
+   sentence under both, full width. Every name starts in one column, as
+   wide as the widest shortcut's keys, so the names line up. The keys grow
+   with the window's height from 50px at the smallest window to 60px,
+   the widest at which every name still sets on one line in that column.
 
    The window is as tall as the display, from about 454px (the display
    at its 640px floor) to about 690px. Everything in it but the panes'
@@ -4352,10 +4273,12 @@ html.hacker .cw-legend-name { font-size: clamp(0.875rem, calc(1.6 * var(--cw-den
   .cw-group { flex-grow: 1; }
   /* One column, the legend's own. The keys start at 50px (still over the
      48px floor) to pay for its 8px row gap at the smallest window. */
-  .cw-legend { --cw-u: clamp(50px, calc(15 * var(--cw-dens) - 18px), 76px); }
-  .cw-chord,
-  html.hacker .cw-chord {
-    grid-template-columns: auto minmax(0, 1fr);
+  .cw-legend { --cw-u: clamp(50px, calc(15 * var(--cw-dens) - 18px), 60px); }
+  .cw-shortcut,
+  html.hacker .cw-shortcut {
+    /* The names' column starts after the widest shortcut's keys: command
+       and tab, 1.3 and 1.5 keys with the 6px between them. */
+    grid-template-columns: calc(var(--cw-u) * 2.8 + 6px) minmax(0, 1fr);
     column-gap: 14px;
     align-items: center;
     align-content: center;
@@ -4364,7 +4287,7 @@ html.hacker .cw-legend-name { font-size: clamp(0.875rem, calc(1.6 * var(--cw-den
        ~540px window up, 1px on the smallest, which need every pixel. */
     row-gap: clamp(1px, calc(2.3 * var(--cw-dens) - 9.4px), 3px);
   }
-  .cw-chord-caps { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .cw-shortcut-caps { grid-column: 1; grid-row: 1; margin-bottom: 0; }
   .cw-legend-name { grid-column: 2; grid-row: 1; }
   /* Every sentence is one line here, so its line is set a tenth closer
      than the two-line sentences under the display are: 1.1, and 1.2 in
@@ -4383,7 +4306,7 @@ html.hacker .cw-legend-name { font-size: clamp(0.875rem, calc(1.6 * var(--cw-den
 .cw-legend li.is-off { color: var(--dim); }
 /* The contents fade, not the row: a faded row would fade the focus ring with
    it, below what a focus mark needs to be seen. */
-.cw-legend li.is-off .cw-chord > * { opacity: 0.4; }
+.cw-legend li.is-off .cw-shortcut > * { opacity: 0.4; }
 /* And the box's name dims with its panes. */
 .cw-group.is-off .cw-group-label { color: var(--dim); }
 .cw-legend li.is-off .cw-cap { color: var(--dim); border-color: var(--dim); box-shadow: none; background: transparent; transform: none; }
@@ -5196,7 +5119,7 @@ html.retro #demo { display: none; }
      at 380px, and the names and sentences step down to fit it. Under
      380px it is one pane a row. */
   .cw-legend { --cw-u: 48px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
-  .cw-chord { padding-inline: 4px; }
+  .cw-shortcut { padding-inline: 4px; }
   /* The terminal named too: its own name rule (html.hacker, one step more
      specific) would otherwise keep its 16px ceiling here and set the
      phone's names larger in the wider face, not smaller. */
