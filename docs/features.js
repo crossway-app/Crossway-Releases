@@ -12,7 +12,7 @@
    What matching means here. A query is split on whitespace and EVERY token
    must match the entry, against one normalised bag of that entry's title,
    visible text, Settings path and `data-search` aliases. Shortcut-shaped
-   queries use the aliases alone; this keeps a complete chord such as
+   queries use the aliases alone; this keeps a complete shortcut such as
    "cmd+w" on the command itself instead of matching an explanatory mention
    elsewhere on the page. A token matches at
    a WORD START, so "window" finds "windows" and "min" finds "minimize",
@@ -89,14 +89,14 @@
      directory. */
   function tokenize(query) {
     return normalize(query).split(" ").filter(function (token) {
-      /* "cmd and w" is a natural way to type a chord. Treat the connector
+      /* "cmd and w" is a natural way to type a shortcut. Treat the connector
          like + or whitespace, which normalisation has already removed. */
       return token && token !== "and";
     });
   }
 
   /* AND across tokens. Words prefix-match; one-character keys match whole
-     words so a chord query stays precise. */
+     words so a shortcut query stays precise. */
   function matches(bag, tokens) {
     for (var i = 0; i < tokens.length; i++) {
       var needle = " " + tokens[i] + (tokens[i].length === 1 ? " " : "");
@@ -105,7 +105,7 @@
     return true;
   }
 
-  /* A chord has a modifier and a key. The key may be a single letter or one
+  /* A shortcut has a modifier and a key. The key may be a single letter or one
      of the named keys used by Crossway's default shortcuts. */
   function isShortcutQuery(tokens) {
     var modifier = false;
@@ -260,7 +260,7 @@
     setQuery("", true);
   });
 
-  /* "/" and the K chords focus the field, but never while the visitor is
+  /* "/" and the K shortcuts focus the field, but never while the visitor is
      typing somewhere, and never on top of a shortcut the browser owns.
      preventDefault happens only on the branch that actually handled the
      key, so every other combination behaves as it always did. */
