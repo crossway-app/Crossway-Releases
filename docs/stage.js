@@ -1440,6 +1440,7 @@
     var appCache = new Map();
     var stripCache = new Map();
     var gridCache = new Map();
+    var gridRowsKey = null, gridRowsIdx = null;
     var dockMinCache = new Map();
 
     /* Reconcile repeated surfaces by model identity. Reordering is a DOM
@@ -1592,59 +1593,109 @@
     /* The exposé. A FLAT list frozen when the session opened, so the
        tiles cannot reshuffle under the visitor as the MRU changes — the
        index the reducer carries points into that snapshot, not into the
-       live order. Every tile wears its app's glyph, because a grid of
-       windows with no app cue is where an exposé stops being readable. */
+       live order. As in the app since 2.1: each tile is its window's
+       shape at one height, its app's icon beside its title under the
+       picture, and the rows are evened out and centred in a pane that
+       hugs them. */
+    function buildGridCell(state, w) {
+      var app = state.apps.find(function (a) { return a.id === w.app; });
+      var cell = el("div", "cw-gcell");
+      cell.dataset.win = w.id;
+      var shot = el("div", "cw-gshot");
+      cell._cwMini = buildMini(w, null, projector);
+      shot.appendChild(cell._cwMini);
+      cell._cwShot = shot;
+      cell.appendChild(shot);
+      var foot = el("div", "cw-gfoot");
+      if (app) {
+        var mark = el("div", "cw-gbadge");
+        mark.appendChild(buildAppIcon(app));
+        if (app.badge) {
+          mark.appendChild(el("span", "cw-gdot", String(app.badge)));
+        }
+        foot.appendChild(mark);
+      }
+      cell._cwTitle = el("span", "cw-gtitle", w.title);
+      foot.appendChild(cell._cwTitle);
+      cell.appendChild(foot);
+      return cell;
+    }
+
+    /* Each row a .cw-grow, its tiles in order. A tile moves only when its
+       row changes, so a selection step moves nothing. */
+    function placeGridRows(rows) {
+      rows.forEach(function (cells, r) {
+        var row = grid.children[r];
+        if (!row) { row = el("div", "cw-grow"); grid.appendChild(row); }
+        var ordered = row.children.length === cells.length &&
+          cells.every(function (c, i) { return row.children[i] === c; });
+        if (!ordered) { cells.forEach(function (c) { row.appendChild(c); }); }
+      });
+      while (grid.children.length > rows.length) {
+        grid.removeChild(grid.children[grid.children.length - 1]);
+      }
+    }
+
+    /* The rows for these tiles, measured on the page: the tile height, the
+       gap between tiles and the pane's widest row (its max-width, less its
+       padding). Null without layout, which leaves them in one row. */
+    function measureGridRows(cells, windows) {
+      var row = grid.children[0], screen = grid.parentNode;
+      var shot = cells[0]._cwShot;
+      if (typeof getComputedStyle !== "function" || !row || !screen ||
+          !shot.getBoundingClientRect || !screen.getBoundingClientRect) { return null; }
+      var h = shot.getBoundingClientRect().height;
+      var pane = getComputedStyle(grid);
+      var room = screen.getBoundingClientRect().width;
+      var cap = pane.maxWidth;
+      if (/%$/.test(cap)) { room *= parseFloat(cap) / 100; } else if (/px$/.test(cap)) { room = parseFloat(cap); }
+      room -= parseFloat(pane.paddingLeft) + parseFloat(pane.paddingRight);
+      if (!(h > 0) || !(room > 0)) { return null; }
+      var widths = windows.map(function (w) { return Math.round(tileAspect(w) * h); });
+      return gridRows(widths, Math.round(parseFloat(getComputedStyle(row).columnGap) || 0), Math.floor(room));
+    }
+
     function renderGrid(state) {
       var on = state.mode === MODE.GRID;
       grid.classList.toggle("is-open", on);
       setAttr(grid, "aria-hidden", on ? "false" : "true");
       if (grid.inert !== !on) { grid.inert = !on; }
-      if (!on) {
-        setCachedProjectorsActive(gridCache, false);
-        reconcile(grid, [], gridCache,
-          function (w) { return w.id; },
-          function () { return null; },
-          function () {}, deactivateCachedMini);
+      var windows = on ? state.gridWindows : [];
+      var alive = new Set();
+      var cells = windows.map(function (w, i) {
+        alive.add(w.id);
+        var cell = gridCache.get(w.id);
+        if (!cell) {
+          cell = buildGridCell(state, w);
+          gridCache.set(w.id, cell);
+        }
+        cell.classList.toggle("is-sel", i === state.gridIndex);
+        updateMini(cell._cwMini, w);
+        setText(cell._cwTitle, w.title);
+        setStyle(cell._cwShot, "width", "calc(var(--cw-tile-h) * " + tileAspect(w).toFixed(4) + ")");
+        return cell;
+      });
+      gridCache.forEach(function (cell, id) {
+        if (!alive.has(id)) {
+          deactivateCachedMini(cell);
+          if (cell.parentNode) { cell.parentNode.removeChild(cell); }
+          gridCache.delete(id);
+        }
+      });
+      if (!cells.length) {
+        placeGridRows([]);
+        gridRowsKey = null;
         return;
       }
-
-      /* Fill to six, then wrap. A short last row is left-aligned, which
-         explicit columns give for free — auto-fit would centre it. */
-      var cols = Math.min(state.gridWindows.length, GRID_COLUMNS) || 1;
-      setStyle(grid, "gridTemplateColumns", "repeat(" + cols + ", var(--cw-tile-w))");
-
-      reconcile(grid, state.gridWindows, gridCache,
-        function (w) { return w.id; },
-        function (w) {
-          var app = state.apps.find(function (a) { return a.id === w.app; });
-          var cell = el("div", "cw-gcell");
-          cell.dataset.win = w.id;
-          var shot = el("div", "cw-gshot");
-          cell._cwMini = buildMini(w, null, projector);
-          shot.appendChild(cell._cwMini);
-          /* Bottom-LEFT of the thumbnail, inset, riding on top of the
-             picture — where the app puts it, and the only thing on this
-             surface that says which app a window belongs to. With the
-             focused-app grid that makes every tile carry the same mark;
-             with the all-windows grid it makes them visibly mixed. */
-          if (app) {
-            var mark = el("div", "cw-gbadge");
-            mark.appendChild(buildAppIcon(app));
-            if (app.badge) {
-              mark.appendChild(el("span", "cw-gdot", String(app.badge)));
-            }
-            shot.appendChild(mark);
-          }
-          cell.appendChild(shot);
-          cell._cwTitle = el("span", "cw-gtitle", w.title);
-          cell.appendChild(cell._cwTitle);
-          return cell;
-        },
-        function (cell, w, i) {
-          cell.classList.toggle("is-sel", i === state.gridIndex);
-          updateMini(cell._cwMini, w);
-          setText(cell._cwTitle, w.title);
-        }, deactivateCachedMini);
+      /* Broken once per set of windows: as the app's grid, once it is up a
+         step never re-breaks its rows. */
+      var key = windows.map(function (w) { return w.id; }).join(" ");
+      if (key !== gridRowsKey) {
+        placeGridRows([cells]);
+        gridRowsIdx = measureGridRows(cells, windows) || [cells.map(function (c, i) { return i; })];
+        gridRowsKey = key;
+      }
+      placeGridRows(gridRowsIdx.map(function (row) { return row.map(function (i) { return cells[i]; }); }));
       setCachedProjectorsActive(gridCache, true);
     }
 
@@ -1793,10 +1844,54 @@
   var TILE_ASPECT = 16 / 10;
   var DESKTOP_ASPECT = 2.0;
 
-  /* The exposé fills each row to SIX tiles before starting another, and a
-     short last row stays left-aligned rather than balancing itself —
-     eight windows is 6 + 2, never 4 + 4, as in the app. */
-  var GRID_COLUMNS = 6;
+  /* An exposé tile is its window's shape at the grid's one tile height,
+     the aspect clamped as the app clamps it (TileShape: 3:4 to 2.4:1). */
+  var TILE_ASPECT_MIN = 0.75;
+  var TILE_ASPECT_MAX = 2.4;
+  function tileAspect(win) {
+    var ratio = (win.w / win.h) * DESKTOP_ASPECT;
+    return Math.min(TILE_ASPECT_MAX, Math.max(TILE_ASPECT_MIN, ratio));
+  }
+
+  /* The exposé's rows, as the app breaks them (TilePacker's evenRows): the
+     fewest rows the tiles need when each is filled in turn at `measure`,
+     then made as even as the tiles' order allows, the upper the longer on
+     a tie, so a window never sits alone in a wide empty band. Widths, gap
+     and measure in whole pixels; each row a list of tile indices. */
+  function gridRows(widths, gap, measure) {
+    var n = widths.length, i, r;
+    if (!n) { return []; }
+    var limit = Math.max(measure, Math.max.apply(null, widths));
+    var count = 1, filled = widths[0];
+    for (i = 1; i < n; i++) {
+      if (filled + gap + widths[i] > limit) { count++; filled = widths[i]; } else { filled += gap + widths[i]; }
+    }
+    var span = function (from, to) { var out = []; for (var k = from; k < to; k++) { out.push(k); } return out; };
+    if (count === 1) { return [span(0, n)]; }
+    /* cost[i]: the least sum of squared row widths for tiles i... in the rows
+       added so far; ends[r][i]: where the first of those rows ends. */
+    var cost = [], ends = [];
+    for (i = 0; i <= n; i++) { cost.push(i === n ? 0 : Infinity); }
+    for (r = 0; r < count; r++) {
+      var next = [], nextEnds = [];
+      for (i = 0; i <= n; i++) { next.push(Infinity); nextEnds.push(n); }
+      for (var start = 0; start < n; start++) {
+        var row = widths[start];
+        for (var end = start + 1; end <= n; end++) {
+          var total = cost[end] + row * row;
+          if (total <= next[start] && isFinite(total)) { next[start] = total; nextEnds[start] = end; }
+          if (end === n) { break; }
+          row += gap + widths[end];
+          if (row > limit) { break; }
+        }
+      }
+      cost = next;
+      ends.push(nextEnds);
+    }
+    var rows = [], from = 0;
+    ends.reverse().forEach(function (e) { rows.push(span(from, e[from])); from = e[from]; });
+    return rows;
+  }
 
   /* How long a tapped cap stays struck. Long enough to see, short enough
      to keep up with a burst. */
@@ -3360,7 +3455,10 @@
     DEMO_SCENES_NATIVE: DEMO_SCENES_NATIVE,
     DEMO_PACE: DEMO_PACE,
     LET_GO_MS: LET_GO_MS,
-    GRID_COLUMNS: GRID_COLUMNS,
+    TILE_ASPECT_MIN: TILE_ASPECT_MIN,
+    TILE_ASPECT_MAX: TILE_ASPECT_MAX,
+    _tileAspect: tileAspect,
+    _gridRows: gridRows,
     TILE_ASPECT: TILE_ASPECT,
     DESKTOP_ASPECT: DESKTOP_ASPECT,
     MIN_WIN: MIN_WIN,
