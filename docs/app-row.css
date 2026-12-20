@@ -1,0 +1,46 @@
+/* The demo's app row, at the native switcher's proportions as the app
+   draws them (CLAUDE.md, "Base sizes at scale 1.0"): its pitch, its plate,
+   and its band above and below the icon. The panel round the row keeps
+   the demo's own padding, so the row sits farther inside the panel than
+   native's icons sit inside theirs. Those measures are taken on the
+   icon's 128pt canvas, whose artwork is Apple's 103pt body (824 in
+   1024). The demo's icon is drawn edge to edge, so --cw-icon is the body
+   and every canvas measure is taken over 103. Each is a multiple of the
+   icon, itself a share of the screen, so the spacing keeps its share of
+   the row at every screen size. */
+:root {
+  /* Each cell is the canvas and 3pt a side, a 134pt pitch, with nothing
+     between cells, so neighbouring icons are 31pt apart. */
+  --cw-app-w: calc(var(--cw-icon) * 134 / 103);
+  --cw-app-gap: 0px;
+  /* The selection plate, 120pt with a 33.5pt corner, shows round the
+     body. */
+  --cw-wash: calc(var(--cw-icon) * 120 / 103);
+  --cw-wash-r: calc(var(--cw-icon) * 33.5 / 103);
+  /* 24pt from the row's edge to the canvas and 12.5pt of canvas round
+     the body, above and below. The name sits in the band below. */
+  --cw-app-pad: calc(var(--cw-icon) * 36.5 / 103);
+  --cw-app-pad-bottom: calc(var(--cw-icon) * 36.5 / 103);
+}
+
+/* The system switcher, for the Crossway-off comparison: native's row at
+   native proportions, on the same material as Crossway's panel, so the
+   two differ only in Crossway's window strip (the user's decision). The
+   markup is Crossway's panel; the cells, the plate and the band above
+   and below the icon are the row's above. Native adds, over the 103pt
+   body: 21pt at the row's ends (24pt from the canvas), a 55pt corner,
+   and only the selected app's name, under its icon in 13pt bold, its
+   baseline 12.5pt under the canvas. */
+.cw-panel.is-native {
+  gap: 0;
+  padding: 0 calc(var(--cw-icon) * 21 / 103);
+  border-radius: calc(var(--cw-icon) * 55 / 103);
+}
+.cw-panel.is-native .cw-app-name {
+  top: calc(var(--cw-app-pad) + var(--cw-icon) * 128 / 103 - 0.87em);
+  bottom: auto;
+  font-family: var(--font-panel);
+  font-weight: 700;
+  font-size: calc(var(--cw-icon) * 13 / 103);
+}
+.cw-panel.is-native .cw-strip-fold { display: none; }
