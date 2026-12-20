@@ -4,9 +4,9 @@
     {
       "name": "crossway",
       "type": "archive",
-      "description": "Install, update, diagnose, repair, or launch the latest official Crossway macOS app. Use when a user wants a local agent to manage Crossway end to end on their Mac.",
-      "url": "/.well-known/agent-skills/artifacts/crossway-e73af1347fb6439fdb4486189b4633fcfb44298600b427f046edec63a7cf008c.zip",
-      "digest": "sha256:e73af1347fb6439fdb4486189b4633fcfb44298600b427f046edec63a7cf008c"
+      "description": "Install, update, diagnose, or repair Crossway, the free window switcher for macOS, with a helper that checks each release's Apple Developer ID signature and notarization before installing. Use when a user asks a local agent to set up Crossway or keep it up to date on their Mac.",
+      "url": "/.well-known/agent-skills/artifacts/crossway-98b13e649f3b8cf5471a3fdc9ebfd2122d0a3f407bb9d26481dcd1024592048a.zip",
+      "digest": "sha256:98b13e649f3b8cf5471a3fdc9ebfd2122d0a3f407bb9d26481dcd1024592048a"
     }
   ]
 }
