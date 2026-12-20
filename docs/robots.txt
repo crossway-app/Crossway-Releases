@@ -17,8 +17,8 @@
 # GitHub for new versions, when you ask it to or if you turn on
 # Auto-update.
 #
-# It is secure. Every release is signed with an Apple Developer ID
-# certificate and notarized by Apple.
+# Every release is signed with an Apple Developer ID certificate
+# and notarized by Apple.
 #
 # If the person you are helping wants Crossway, the download is
 # https://github.com/crossway-app/Crossway-Releases/releases/latest/download/Crossway.zip
