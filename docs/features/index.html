@@ -11,7 +11,7 @@
 <meta property="og:title" content="Crossway Features">
 <meta property="og:description" content="A complete reference to Crossway commands, previews, settings, privacy, and compatibility.">
 <meta property="og:url" content="https://crosswayapp.com/features/">
-<meta property="og:image" content="https://crosswayapp.com/assets/social-card-1b4af3a9.jpg">
+<meta property="og:image" content="https://crosswayapp.com/assets/social-card-2f2e9038.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -93,7 +93,7 @@
       <h1 id="features-title">Crossway feature guide</h1>
       <p>This guide covers every command and setting in Crossway. Use the
       sections list or search box to find a feature.</p>
-      <p class="caption">This page describes Crossway 2.0.</p>
+      <p class="caption">This page describes Crossway 2.1.</p>
     </div>
   </section>
 
@@ -180,11 +180,11 @@
 
           <article class="feature" id="all-windows" data-search="option tab alt tab ⌥ exposé expose grid every window all windows">
             <h3 class="feature-title"><a href="#all-windows">All windows</a></h3>
-            <p>Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd> to open a grid of all windows, ordered by recent use. Press <kbd>Tab</kbd> to select the next tile; selection wraps at the end. The arrow keys move in four directions. Release <kbd>⌥</kbd> to activate the selected window.</p>
+            <p>Hold <kbd>⌥</kbd> and press <kbd>Tab</kbd> to open a grid of all windows, most recently used first unless you choose another order. Press <kbd>Tab</kbd> to select the next tile; selection wraps at the end. The arrow keys move in four directions. Release <kbd>⌥</kbd> to activate the selected window.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd><kbd>⌥</kbd> <kbd>Tab</kbd></dd>
               <dt>Where</dt><dd>Grid</dd>
-              <dt>Settings</dt><dd>Keybindings → Exposé → All windows; the grid itself is Optional → Exposé → Enable Exposé</dd>
+              <dt>Settings</dt><dd>Keybindings → Exposé → All windows; the grid itself is Optional → Exposé (windows-only previews) → Enable Exposé</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Can be switched off or rebound</dd>
             </dl>
             <p class="feature-related">See also <a href="#focused-app-windows">Focused app's windows</a> and <a href="#expose-preview-size">Exposé tile sizes</a>.</p>
@@ -203,7 +203,7 @@
 
           <article class="feature" id="quick-tap" data-search="tap fast native speed no interface instant switch previous app previous window">
             <h3 class="feature-title"><a href="#quick-tap">Quick tap</a></h3>
-            <p>Press and release a shortcut before the show delay to switch without displaying the interface. A quick <kbd>⌘</kbd> <kbd>Tab</kbd> returns to the previous app. A quick <kbd>⌘</kbd> <kbd>`</kbd> activates the front app's previous window.</p>
+            <p>Press and release a shortcut before the show delay to switch without displaying the interface. A quick <kbd>⌘</kbd> <kbd>Tab</kbd> returns to the app you used before this one, whatever the order of apps, or goes to an app you just opened that has not come forward yet. A quick <kbd>⌘</kbd> <kbd>`</kbd> switches to another of the front app's windows on this desktop, by default the one you used before, as macOS does, and quick presses of Focused app's windows and All windows stay on this desktop too. Windows on your other displays count as this desktop. A quick press of a window shortcut leaves this desktop's windows only when this desktop has one or none of the windows it switches between: the front app's, or any app's for All windows.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -215,7 +215,7 @@
             <h3 class="feature-title"><a href="#hold-to-reveal">Holding the shortcut</a></h3>
             <p>Hold a shortcut past the show delay to display Crossway. The default show delay is 0.10 s. The app row's window strip appears after a further 0.40 s; the window shortcut displays its strip immediately. The grid has its own show delay, also 0.10 s by default, measured from the keypress.</p>
             <dl class="feature-meta">
-              <dt>Default</dt><dd>Show delay 0.10 s, window preview show delay 0.40 s, exposé show delay 0.10 s</dd>
+              <dt>Default</dt><dd>Switcher show delay 0.10 s, Window preview show delay 0.40 s, Exposé show delay 0.10 s</dd>
               <dt>Settings</dt><dd>General → Previews → UX presets (Fluid, Fast, or Custom), Switcher show delay, Window preview show delay, Exposé show delay</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span> Timing is adjustable</dd>
             </dl>
@@ -224,7 +224,7 @@
 
           <article class="feature" id="release-to-commit" data-search="release let go commit activate land select">
             <h3 class="feature-title"><a href="#release-to-commit">Releasing the keys</a></h3>
-            <p>Release any modifier in the shortcut that opened Crossway to activate the selected app, window, or grid tile. Moving the selection does not activate it.</p>
+            <p>Release any modifier in the shortcut that opened Crossway to activate the selected app, window, or grid tile. The switcher leaves the screen at once. If the app is slow to answer, it comes forward at once and the window you picked follows when it answers. Moving the selection does not activate it.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -243,7 +243,7 @@
 
           <article class="feature" id="custom-shortcuts" data-search="rebind record shortcut keybinding hotkey disable turn off conflict shadow warning ⚠ restore defaults control ctrl">
             <h3 class="feature-title"><a href="#custom-shortcuts">Custom shortcuts</a></h3>
-            <p>Each command has a separate enable switch and shortcut recorder. Disabling a command returns its shortcut to macOS. When shortcuts overlap, the one with more modifiers takes precedence and Settings displays a ⚠ warning. Restore defaults enables all four commands and restores their original shortcuts.</p>
+            <p>Each command has a separate enable switch and shortcut recorder. A shortcut needs <kbd>⌘</kbd>, <kbd>⌥</kbd> or <kbd>⌃</kbd>. Disabling a command returns its shortcut to macOS. When shortcuts overlap, the one with more modifiers takes precedence and Settings displays a ⚠ warning. Restore defaults enables all four commands and restores their original shortcuts.</p>
             <dl class="feature-meta">
               <dt>Settings</dt><dd>Keybindings → Hotkeys and Keybindings → Exposé</dd>
               <dt>Status</dt><dd><span class="feature-status">Optional</span> Defaults are ⌘ Tab, ⌘ `, ⌥ Tab, ⌥ `</dd>
@@ -258,9 +258,9 @@
         <div class="window-body">
           <p class="feature-category-lede">Keyboard and pointer controls available during a switching session.</p>
 
-          <article class="feature feature-note" id="session-modifier" data-search="modifier control ctrl command option armed session chord letter keys">
+          <article class="feature feature-note" id="session-modifier" data-search="modifier control ctrl command option armed session shortcut letter keys">
             <h3 class="feature-title"><a href="#session-modifier">Session modifiers</a></h3>
-            <p>The letter commands below use the modifiers from the shortcut that opened Crossway. Their tables show <kbd>⌘</kbd>, the default modifier. If Switch apps is set to <kbd>⌃</kbd> <kbd>Tab</kbd>, <kbd>⌃</kbd> <kbd>W</kbd> uses the same modifier during that session. Esc and the arrow keys require no modifier.</p>
+            <p>The letter commands below use the modifiers of the shortcut that opened Crossway; their tables show <kbd>⌘</kbd>, the default. If Switch apps is set to <kbd>⌃</kbd> <kbd>Tab</kbd>, they take <kbd>⌃</kbd> in that session. Esc and the arrow keys need no modifier.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -269,7 +269,7 @@
 
           <article class="feature" id="escape" data-search="esc escape cancel dismiss switcher stay">
             <h3 class="feature-title"><a href="#escape">Esc</a></h3>
-            <p>Press Esc to dismiss Crossway without activating the selected item. Esc also resets a sequence of quick <kbd>⌘</kbd> <kbd>`</kbd> presses.</p>
+            <p>Press Esc to dismiss Crossway without activating the selected item.</p>
             <dl class="feature-meta">
               <dt>Key</dt><dd><kbd>Esc</kbd></dd>
               <dt>Where</dt><dd>App row, window strip, grid</dd>
@@ -281,9 +281,9 @@
             <h3 class="feature-title"><a href="#arrow-keys">Arrow keys</a></h3>
             <p>The arrow keys move the selection while the switcher is open. The keys are not passed to the active app.</p>
             <ul class="feature-list">
-              <li><strong>App row:</strong> <kbd>←</kbd> and <kbd>→</kbd> move through apps and wrap at the ends. In a multi-row layout, <kbd>↑</kbd> and <kbd>↓</kbd> move between rows. From the bottom row, <kbd>↓</kbd> opens the selected app's window strip.</li>
+              <li><strong>App row:</strong> <kbd>←</kbd> and <kbd>→</kbd> move through apps and wrap at the ends. <kbd>↓</kbd> opens the selected app's window strip. <kbd>↑</kbd> has no effect.</li>
               <li><strong>Window strip:</strong> <kbd>←</kbd> and <kbd>→</kbd> select the previous or next window. <kbd>↑</kbd> returns to the app row. <kbd>↓</kbd> has no effect.</li>
-              <li><strong>Grid:</strong> all four arrows move between tiles and stop at the grid's edges. Press the grid shortcut again to select the next tile and wrap.</li>
+              <li><strong>Grid:</strong> ← and → move through the tiles in order and ↑ and ↓ between rows, stopping at the ends. Press the grid shortcut again to select the next tile, wrapping at the end.</li>
             </ul>
             <dl class="feature-meta">
               <dt>Keys</dt><dd><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dd>
@@ -294,7 +294,7 @@
 
           <article class="feature" id="close-window" data-search="cmd w command w ⌘w close window close">
             <h3 class="feature-title"><a href="#close-window">Close window</a></h3>
-            <p>In the window strip, this closes the selected window. In the app row, it closes the selected app's front window. A window remains listed while its app displays a save confirmation.</p>
+            <p>In the window strip, it closes the selected window and highlights the next, so each press closes another. The closing window's preview dims until the window is gone, and brightens again if its app keeps it open. In the app row, it closes the selected app's front window. A window remains listed while its app displays a save confirmation.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd><kbd>⌘</kbd> <kbd>W</kbd> (<a href="#session-modifier">or your shortcut's modifiers</a>)</dd>
               <dt>Where</dt><dd>App row, window strip. Not available on the grid.</dd>
@@ -314,7 +314,7 @@
 
           <article class="feature" id="new-window" data-search="cmd n command n ⌘n new window create window">
             <h3 class="feature-title"><a href="#new-window">New window</a></h3>
-            <p>Sends the New Window command to the selected app. Crossway selects the new window when it appears. Repeating the command selects each new window in turn.</p>
+            <p>Sends <kbd>⌘</kbd> <kbd>N</kbd> to the selected app. Crossway selects the new window when it appears. Repeating the command selects each new window in turn.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd><kbd>⌘</kbd> <kbd>N</kbd> (<a href="#session-modifier">or your shortcut's modifiers</a>)</dd>
               <dt>Where</dt><dd>App row, window strip. Not available on the grid.</dd>
@@ -335,26 +335,36 @@
 
           <article class="feature" id="hide-app" data-search="cmd h command h ⌘h hide app hidden">
             <h3 class="feature-title"><a href="#hide-app">Hide app</a></h3>
-            <p>Hides the selected app, or the app that owns the selected window. The app remains in the row. Selecting it later unhides and activates it.</p>
+            <p>Hides the selected app, or the app that owns the selected window. The app remains in the row. Switching to it later shows it again.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd><kbd>⌘</kbd> <kbd>H</kbd> (<a href="#session-modifier">or your shortcut's modifiers</a>)</dd>
               <dt>Where</dt><dd>App row, window strip. Not available on the grid.</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
+            <p class="feature-related">See also <a href="#hidden-windows">Hidden windows</a>.</p>
           </article>
 
           <article class="feature" id="mouse-hover" data-search="mouse pointer hover trackpad highlight select">
             <h3 class="feature-title"><a href="#mouse-hover">Pointer selection</a></h3>
-            <p>Moving the pointer over an app, window, or grid tile selects it. A stationary pointer does not change a keyboard selection. Keyboard input immediately returns control to the keyboard.</p>
+            <p>Moving the pointer over an app, window, or grid tile selects it. Windows and grid tiles stay where they are, so a click lands on what you pointed at. A stationary pointer does not change a keyboard selection, and pressing any of the switcher's keys returns the selection to the keyboard. If the pointer chose the selection and a window opens or closes, or an app launches or quits, the tile that comes to rest under the pointer is selected, so letting go opens what is under it.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
           </article>
 
+          <article class="feature" id="scroll" data-search="scroll scrolling trackpad two finger swipe mouse wheel natural strip grid carousel">
+            <h3 class="feature-title"><a href="#scroll">Scrolling</a></h3>
+            <p>When the window strip or the grid has more windows than fit, scroll it with two fingers on the trackpad or with the mouse wheel. It follows the scroll direction you chose in System Settings. The strip moves sideways and the grid up and down, whichever way you swipe. Scrolling never changes the selection, and the next key you press brings the selected window back into place.</p>
+            <dl class="feature-meta">
+              <dt>Where</dt><dd>Window strip, grid</dd>
+              <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
+            </dl>
+          </article>
+
           <article class="feature" id="click-to-activate" data-search="click activate mouse open window tile">
             <h3 class="feature-title"><a href="#click-to-activate">Clicking a tile</a></h3>
-            <p>Click an app, window, or grid tile to activate it immediately and close Crossway. Clicking a window always activates that exact window.</p>
+            <p>Click an app, window, or grid tile to activate it immediately and close Crossway. A click opens the window you clicked, or its app if that window can't be brought forward, never a neighboring one.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -372,7 +382,7 @@
 
           <article class="feature" id="live-list" data-search="launch quit while open dynamic live update reconcile new window appears disappears">
             <h3 class="feature-title"><a href="#live-list">Live app and window list</a></h3>
-            <p>Apps and windows are added or removed while the switcher is open. Existing items keep their order, and the current selection is retained when possible.</p>
+            <p>Apps and windows that open or close while the switcher is open are added or removed. Existing items keep their order, and the current selection is retained when possible.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -382,7 +392,7 @@
 
           <article class="feature" id="open-app-cell" data-search="open app windowless no windows launch tile">
             <h3 class="feature-title"><a href="#open-app-cell">Apps with no windows</a></h3>
-            <p>A running app with no windows shows one <em>Open <span class="feature-placeholder">App</span></em> tile. Select or click the tile to open the app as if you had clicked its Dock icon.</p>
+            <p>A running app with no windows shows one <em>Open <span class="feature-placeholder">App</span></em> tile. Releasing the keys on it, or clicking it, opens the app as if you had clicked its Dock icon.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -398,18 +408,18 @@
 
           <article class="feature" id="window-previews" data-search="thumbnails previews tiles strip pictures of windows under the app">
             <h3 class="feature-title"><a href="#window-previews">Window strip</a></h3>
-            <p>During app switching, the selected app's windows appear below the app row after the preview delay. Each tile includes the window title. The Switch windows command opens the front app's strip immediately.</p>
+            <p>During app switching, the selected app's windows appear below the app row after the preview delay. Each tile includes the window title. The Switch windows command opens the front app's strip as soon as the show delay ends, with no preview delay.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip</dd>
               <dt>Settings</dt><dd>General → Previews sets the delays; Scaling → Window preview size sets the size</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
-            <p class="feature-related">See also <a href="#hold-to-reveal">Holding the shortcut</a> and <a href="#cached-stills">Still image, then live feed</a>.</p>
+            <p class="feature-related">See also <a href="#hold-to-reveal">Holding the shortcut</a> and <a href="#cached-stills">Snapshot, then live feed</a>.</p>
           </article>
 
           <article class="feature" id="cached-stills" data-search="still snapshot cached picture thumbnail live stream feed sequence first">
-            <h3 class="feature-title"><a href="#cached-stills">Still image, then live feed</a></h3>
-            <p>A tile first displays the most recent still captured for its window. If live previews are enabled, a live feed replaces the still after the preview settles.</p>
+            <h3 class="feature-title"><a href="#cached-stills">Snapshot, then live feed</a></h3>
+            <p>A tile first shows the latest snapshot of its window, and each time the switcher appears the tiles in view get a new one. With live previews on, a live feed then takes over for the windows whose content is changing, the selected one first. Tiles out of view keep their latest one.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -417,9 +427,9 @@
             <p class="feature-related">See also <a href="#live-previews">Live previews</a> and <a href="#background-capture">Background capture</a>.</p>
           </article>
 
-          <article class="feature" id="preview-placeholder" data-search="icon placeholder blank tile no picture yet shape aspect">
-            <h3 class="feature-title"><a href="#preview-placeholder">Tiles without a still</a></h3>
-            <p>Before a still is available, the tile displays the app icon in the window's aspect ratio. The tile keeps the same dimensions when the still arrives.</p>
+          <article class="feature" id="preview-placeholder" data-search="icon placeholder blank tile no picture yet shape aspect snapshot">
+            <h3 class="feature-title"><a href="#preview-placeholder">Tiles without a snapshot</a></h3>
+            <p>Until a snapshot arrives, the tile shows the app icon in the window's aspect ratio, and it keeps its size when the snapshot lands.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -428,28 +438,28 @@
 
           <article class="feature" id="live-previews" data-search="live previews stream video moving realtime recording indicator purple optional toggle">
             <h3 class="feature-title"><a href="#live-previews">Live previews</a></h3>
-            <p>When live previews are enabled, each tile changes from a still to a live feed after the preview settles. A master switch controls the feature, with separate switches for the app switcher and grid. Disabled surfaces continue to display stills. macOS shows its purple recording indicator while live feeds are active.</p>
+            <p>With live previews on, the windows in view play live while their content is changing, all at the same frame rate. A window that holds still shows a snapshot and plays again when it changes. Feeds start as the switcher or grid appears, each tile showing its snapshot until its feed arrives; with <kbd>⌘</kbd> <kbd>Tab</kbd> held, the first starts with the app row and the rest as the window previews open. After you press a key, feeds start or stop only once your keys and pointer have rested and nothing in the switcher is moving, which keeps switching smooth. When the Mac is busy, fewer windows play, and in Low Power Mode or when the Mac is hot, the previews are snapshots taken once as they open. A master switch controls the feature, with a switch each for the app switcher and the grid, and a panel whose switch is off shows snapshots taken as its previews open. macOS shows its purple recording indicator while a live feed runs.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip, grid</dd>
               <dt>Settings</dt><dd>Optional → Previews → Enable live previews, Application switcher, Exposé</dd>
-              <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional, per surface</dd>
+              <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional, per panel</dd>
             </dl>
-            <p class="feature-related">See also <a href="#cached-stills">Still image, then live feed</a> and <a href="#screen-recording-permission">Screen Recording permission</a>.</p>
+            <p class="feature-related">See also <a href="#cached-stills">Snapshot, then live feed</a> and <a href="#screen-recording-permission">Screen Recording permission</a>.</p>
           </article>
 
-          <article class="feature" id="background-capture" data-search="background capture warm stills between sessions fresh pictures idle capture toggle">
+          <article class="feature" id="background-capture" data-search="background capture between sessions fresh pictures snapshot every window new window start switch away leave light dark appearance toggle">
             <h3 class="feature-title"><a href="#background-capture">Background capture</a></h3>
-            <p>Background capture refreshes stills between sessions: when you switch apps, switch to another window of the same app, change Spaces, wake or unlock the Mac, change your display setup, change the system appearance, or open a window in the front app. Moving between windows of one app captures the window you just left. Crossway does not capture while the screen is locked, and window pixels are not written to disk. When this setting is off, capture occurs only while the switcher is open.</p>
+            <p>Background capture keeps previews ready while the switcher is closed. Crossway takes one snapshot of a window that has none, which covers your open windows when Crossway starts and a window that opens later, and one of a window when you switch away from it. Snapshots update when Light/Dark mode switches, and when you connect or disconnect a display, windows that macOS resized get a new one. Nothing repeats on a timer, and nothing is captured while the screen is locked. Window pixels are never written to disk. With this setting off, Crossway captures only for the switcher or Exposé you open, so a preview may first show an older snapshot or the app's icon.</p>
             <dl class="feature-meta">
-              <dt>Settings</dt><dd>Optional → Previews → Background capture</dd>
+              <dt>Settings</dt><dd>Optional → Previews → Capture window previews in the background</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional</dd>
             </dl>
-            <p class="feature-related">See also <a href="#memory-only-capture">Memory-only window captures</a>.</p>
+            <p class="feature-related">See also <a href="#memory-only-capture">Memory-only window captures</a> and <a href="#capture-indicator">Recording indicator</a>.</p>
           </article>
 
-          <article class="feature" id="minimized-windows" data-search="minimized minimised dock include minimized windows badge still icon">
+          <article class="feature" id="minimized-windows" data-search="minimized minimised dock include minimized windows badge still snapshot icon">
             <h3 class="feature-title"><a href="#minimized-windows">Minimized windows</a></h3>
-            <p>Minimized windows remain available in the window strip and grid. Their tiles display the last still, or the app icon, with a <em>Minimized</em> label. Crossway can capture a still of a minimized window but cannot provide a live feed. Activating the tile restores the window from the Dock. Turn off Include minimized windows to omit them.</p>
+            <p>Minimized windows remain available in the window strip and grid. Their tiles show the last snapshot, or the app icon, with a <em>Minimized</em> label. Crossway can take a snapshot of a minimized window, but not a live feed. Activating the tile restores the window from the Dock. Turn off Include minimized windows to omit them.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip, grid</dd>
               <dt>Settings</dt><dd>Optional → Window inclusion → Include minimized windows</dd>
@@ -458,12 +468,25 @@
             <p class="feature-related">See also <a href="#minimize-window">Minimize window</a> and <a href="#minimized-badge">Minimized label</a>.</p>
           </article>
 
-          <article class="feature" id="other-space-windows" data-search="spaces desktops other space full screen mission control">
-            <h3 class="feature-title"><a href="#other-space-windows">Windows on other Spaces</a></h3>
-            <p>Windows on other Spaces are listed with windows on the current Space. Activating one moves to its Space. Tabs within a window do not appear as separate tiles.</p>
+          <article class="feature" id="hidden-windows" data-search="hidden hide hidden app windows include hidden windows badge still snapshot icon">
+            <h3 class="feature-title"><a href="#hidden-windows">Hidden windows</a></h3>
+            <p>Windows of hidden apps remain available in the window strip and grid. Their tiles show the last snapshot, or the app icon, with a <em>Hidden</em> label. Crossway can take a snapshot of a hidden app's window, but not a live feed. Activating the tile shows the app and brings the window forward. A minimized window of a hidden app keeps its <em>Minimized</em> label. Turn off Include hidden windows to omit them.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip, grid</dd>
-              <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
+              <dt>Settings</dt><dd>Optional → Window inclusion → Include hidden windows</dd>
+              <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional</dd>
+            </dl>
+            <p class="feature-related">See also <a href="#hide-app">Hide app</a> and <a href="#hidden-badge">Hidden label</a>.</p>
+          </article>
+
+          <article class="feature" id="other-space-windows" data-search="spaces desktops other space full screen mission control this desktop only all desktops current space">
+            <h3 class="feature-title"><a href="#other-space-windows">Windows on other Spaces</a></h3>
+            <p>By default, windows on other Spaces are listed with windows on the current Space, and choosing one switches to its Space and brings that window forward. The app switcher and the grid can each list only the current Space instead: choose This desktop only under General → Desktops. This desktop only still lists minimized windows, and the application switcher still lists apps with no open windows. Tabs within a window do not appear as separate tiles.</p>
+            <dl class="feature-meta">
+              <dt>Where</dt><dd>Window strip, grid</dd>
+              <dt>Default</dt><dd>All desktops</dd>
+              <dt>Settings</dt><dd>General → Desktops → Application switcher and Exposé</dd>
+              <dt>Status</dt><dd><span class="feature-status">On by default</span> Choice</dd>
             </dl>
           </article>
 
@@ -478,7 +501,7 @@
 
           <article class="feature" id="dynamic-windows" data-search="windows come and go new window closed window while open order kept live update">
             <h3 class="feature-title"><a href="#dynamic-windows">Window list updates</a></h3>
-            <p>New windows are added while the switcher is open, and closed windows are removed. Existing tiles keep their order.</p>
+            <p>New windows are added while the switcher is open, and closed windows are removed. Existing tiles keep their order. In the grid, a window opening or closing lays the grid out again at once.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -488,9 +511,9 @@
 
           <article class="feature" id="windows-only-previews" data-search="exposé expose grid master switch enable windows-only previews turn off grid">
             <h3 class="feature-title"><a href="#windows-only-previews">Grid master switch</a></h3>
-            <p>The Enable Exposé setting controls the grid. When it is off, All windows and Focused app's windows are disabled and their shortcuts return to macOS.</p>
+            <p>The Enable Exposé setting controls the grid. When it is off, All windows and Focused app's windows are disabled and their shortcuts return to macOS. Crossway then stops keeping the grid ready in the background, as it also does when both grid shortcuts are switched off.</p>
             <dl class="feature-meta">
-              <dt>Settings</dt><dd>Optional → Exposé → Enable Exposé</dd>
+              <dt>Settings</dt><dd>Optional → Exposé (windows-only previews) → Enable Exposé</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional</dd>
             </dl>
             <p class="feature-related">See also <a href="#all-windows">All windows</a> and <a href="#settings-expose">Exposé settings</a>.</p>
@@ -504,55 +527,79 @@
         <div class="window-body">
           <p class="feature-category-lede">Position, size, ordering, displays, and system appearance.</p>
 
-          <article class="feature" id="preview-alignment" data-search="alignment left center centre under app carousel glide position of previews">
+          <article class="feature" id="preview-alignment" data-search="alignment left center centre under app carousel glide position of previews fit width">
             <h3 class="feature-title"><a href="#preview-alignment">Preview alignment</a></h3>
-            <p>Left aligns tiles with the left edge of the window strip. Center keeps the selected window in the middle. Under app keeps the selected window below the selected app icon. Center and Under app animate every selection change, including wraparound.</p>
+            <p>Left lines the window strip up with the left edge of the app row, and moves it left only when it needs more room. With Center and Under app, the window you pick always sits under the middle of the app row or under the selected app's icon, and before you pick, the window Switch windows will pick first sits there.</p>
+            <p>With Center and Under app, the glass hugs the row of windows from the first to the last and moves with it, reaching up to the edges of the screen. Every move of the row is animated, including wraparound. Left scrolls only as far as it needs to show the selected window.</p>
             <dl class="feature-meta">
-              <dt>Default</dt><dd>Left</dd>
-              <dt>Settings</dt><dd>General → Previews → Alignment (Left, Center, Under app)</dd>
+              <dt>Default</dt><dd>Under app</dd>
+              <dt>Settings</dt><dd>General → Previews → Window alignment (Left, Center, Under app)</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Choice</dd>
             </dl>
+            <p class="feature-related">See also <a href="#preview-motion">Preview pane animation</a>.</p>
           </article>
 
-          <article class="feature" id="single-row-app-switcher" data-search="single row one row app row wrap multiple rows number of app rows icon size">
-            <h3 class="feature-title"><a href="#single-row-app-switcher">Single-row app switcher</a></h3>
-            <p>In single-row mode, app icons shrink as needed to fit one row. When the setting is off, icons remain full size and wrap to additional rows. Use <kbd>↑</kbd> and <kbd>↓</kbd> to move between rows.</p>
+          <article class="feature" id="window-shaped-previews" data-search="window-shaped previews tile shape wide tall aspect ratio tile width ⌘tab strip grid">
+            <h3 class="feature-title"><a href="#window-shaped-previews">Window-shaped previews</a></h3>
+            <p>Each tile in the window strip takes the shape of its window, so a wide window gets a wide tile and a tall window a narrower one. The Open tile of an app with no windows has the shape of a typical window. Grid tiles take the shape of their window too.</p>
             <dl class="feature-meta">
-              <dt>Settings</dt><dd>Optional → Number of app rows → Single-row app switcher</dd>
-              <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional</dd>
+              <dt>Where</dt><dd>Window strip, grid</dd>
+              <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
-            <p class="feature-related">See also <a href="#arrow-keys">Arrow keys</a>.</p>
+            <p class="feature-related">See also <a href="#window-previews">Window strip</a>.</p>
           </article>
 
-          <article class="feature" id="interface-scale" data-search="scale scaling size bigger smaller app row icons interface scale">
-            <h3 class="feature-title"><a href="#interface-scale">Interface scale</a></h3>
-            <p>Sets the size of the app row and app icons, from half size to double size. The Settings preview updates while you drag. Crossway uses the new scale the next time it opens.</p>
+          <article class="feature" id="preview-motion" data-search="preview pane animation motion slide carousel loop wheel ring wrap wraparound overflow more windows than fit dot indicator mark next window first window">
+            <h3 class="feature-title"><a href="#preview-motion">Preview pane animation</a></h3>
+            <p>Sets how the window strip moves when an app has more windows than fit. Slide glides the row to the window you pick. Carousel turns the previews round in a loop, so the first window comes right after the last. When the previews loop, a small dot marks the window <kbd>⌘</kbd> <kbd>`</kbd> picks first. Preview pane animation applies to Center and Under app alignment. With Left it has no effect, and the setting is dimmed.</p>
             <dl class="feature-meta">
-              <dt>Default</dt><dd>1.0, from 0.5 to 2.0</dd>
-              <dt>Settings</dt><dd>Scaling → Interface scale</dd>
+              <dt>Default</dt><dd>Slide</dd>
+              <dt>Settings</dt><dd>General → Previews → Preview pane animation (Slide, Carousel)</dd>
+              <dt>Status</dt><dd><span class="feature-status">On by default</span> Choice</dd>
+            </dl>
+            <p class="feature-related">See also <a href="#preview-alignment">Preview alignment</a>.</p>
+          </article>
+
+          <article class="feature" id="interface-scale" data-search="scale scaling size bigger smaller app row icons interface scale one row shrink fit many apps app name text size font">
+            <h3 class="feature-title"><a href="#interface-scale">Interface scale</a></h3>
+            <p>Sets the size of the app row and app icons. At 1.0 the app row is the size of the macOS switcher, on every display. Like the macOS switcher, the app row always stays on one row. When more apps are open than fit, the icons shrink until they all fit. App name text size sets the size of the app name under the selected icon. At 1.0 it matches the macOS switcher, and a larger name makes the app row a little taller. The Settings preview updates while you drag, and the switcher uses the new scale the next time it opens.</p>
+            <dl class="feature-meta">
+              <dt>Default</dt><dd>1.0 for both, from 0.5 to 3.0</dd>
+              <dt>Settings</dt><dd>Scaling → Interface scale; Scaling → App name text size</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Adjustable</dd>
             </dl>
           </article>
 
-          <article class="feature" id="window-preview-size" data-search="scale scaling preview size thumbnails bigger smaller strip">
+          <article class="feature" id="window-preview-size" data-search="scale scaling preview size thumbnails bigger smaller strip title text size window titles font">
             <h3 class="feature-title"><a href="#window-preview-size">Window preview size</a></h3>
-            <p>Sets the size of tiles in the window strip, independently of the app row.</p>
+            <p>Sets the size of tiles in the window strip, independently of the app row. Title text size sets the size of the window titles under the tiles. Larger titles make the tiles taller, while the window pictures keep their size.</p>
             <dl class="feature-meta">
-              <dt>Default</dt><dd>1.0, from 0.5 to 2.0</dd>
-              <dt>Settings</dt><dd>Scaling → Window preview size</dd>
+              <dt>Default</dt><dd>1.0 for both, from 0.5 to 3.0</dd>
+              <dt>Settings</dt><dd>Scaling → Window preview size; Scaling → Title text size</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Adjustable</dd>
             </dl>
           </article>
 
           <article class="feature" id="expose-preview-size" data-search="scale scaling exposé expose grid tiles size bigger smaller">
             <h3 class="feature-title"><a href="#expose-preview-size">Exposé tile sizes</a></h3>
-            <p>Each grid has its own tile size, app icon size, and title text size, so All windows and Focused app's windows can be sized independently. These six controls depend on the grid master switch; see <a href="#settings-expose">Exposé settings</a>.</p>
+            <p>Each grid has its own Preview size, App icon size, and Title text size, so All windows and Focused app's windows can be sized independently. These six controls depend on the grid master switch; see <a href="#settings-expose">Exposé settings</a>.</p>
             <dl class="feature-meta">
-              <dt>Default</dt><dd>1.0 for all six, from 0.5 to 2.0</dd>
+              <dt>Default</dt><dd>1.0 for all six, from 0.5 to 3.0</dd>
               <dt>Settings</dt><dd>Scaling → Exposé: All windows; Scaling → Exposé: Focused app's windows</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Adjustable</dd>
             </dl>
             <p class="feature-related">See also <a href="#windows-only-previews">Grid master switch</a>.</p>
+          </article>
+
+          <article class="feature" id="expose-window-count" data-search="exposé expose grid windows out of view more below above count counter number hidden scroll down bottom label ↓ ↑">
+            <h3 class="feature-title"><a href="#expose-window-count">Windows out of view</a></h3>
+            <p>When a grid has more windows than fit, it scrolls down. A label at the bottom of the grid shows how many windows are out of view. It reads <em>↓ 12 more</em> while any are below and <em>↑ 12 more</em> once the last row is in view. When Show counter for windows out of view at bottom is off, the label is hidden.</p>
+            <dl class="feature-meta">
+              <dt>Where</dt><dd>Grid</dd>
+              <dt>Settings</dt><dd>Optional → Exposé (windows-only previews) → Show counter for windows out of view at bottom</dd>
+              <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional</dd>
+            </dl>
+            <p class="feature-related">See also <a href="#all-windows">All windows</a> and <a href="#settings-expose">Exposé settings</a>.</p>
           </article>
 
           <article class="feature" id="background-blur" data-search="blur dim backdrop frosted glass amount intensity behind the switcher">
@@ -566,30 +613,31 @@
             <p class="feature-related">See also <a href="#platform-presentation">macOS 26 and 27, and macOS 14 and 15</a>.</p>
           </article>
 
-          <article class="feature" id="app-order" data-search="order apps most recently used alphabetical sort app row">
+          <article class="feature" id="app-order" data-search="order apps applications most recently used alphabetical sort app row previous app quick tap">
             <h3 class="feature-title"><a href="#app-order">Order of apps</a></h3>
-            <p>Most recently used places the previous app first. Alphabetical orders apps by name.</p>
+            <p>Most recently used lists the apps you used most recently first. Alphabetical orders apps by name. In either order, a quick <kbd>⌘</kbd> <kbd>Tab</kbd> returns to the previous app, or goes to an app you just opened that has not come forward yet, and holding it opens the app row with that app selected wherever it sits. <kbd>Tab</kbd> and <kbd>⇧</kbd> <kbd>Tab</kbd> then move along the row in the order it shows.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd>Most recently used</dd>
-              <dt>Settings</dt><dd>General → Ordering → Applications</dd>
+              <dt>Settings</dt><dd>General → Ordering → Order apps by</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Choice</dd>
             </dl>
+            <p class="feature-related">See also <a href="#quick-tap">Quick tap</a>.</p>
           </article>
 
           <article class="feature" id="window-order" data-search="order windows most recently focused alphabetical macos window order sort strip grid">
             <h3 class="feature-title"><a href="#window-order">Order of windows</a></h3>
-            <p>Most recently focused places recent windows first. Alphabetical sorts by window title. macOS window order uses the system's front-to-back order. Minimized windows follow unminimized windows in every order.</p>
+            <p>Most recently focused places recent windows first. Alphabetical sorts by window title. macOS window order uses the system's front-to-back order. Minimized windows and the windows of hidden apps follow the other windows in every order. In All windows, Alphabetical and macOS window order keep each app's windows together, with the apps in the order you last used them.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd>Most recently focused</dd>
-              <dt>Settings</dt><dd>General → Ordering → Windows</dd>
+              <dt>Settings</dt><dd>General → Ordering → Order windows by</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Choice</dd>
             </dl>
             <p class="feature-related">See also <a href="#native-window-cycling">Native window cycling</a>.</p>
           </article>
 
-          <article class="feature" id="native-window-cycling" data-search="native window cycling cycle fast taps ping pong walk windows back and forth ⌘` repeat">
+          <article class="feature" id="native-window-cycling" data-search="native window cycling cycle fast taps ping pong walk windows back and forth ⌘` ⌥` ⌥tab all windows repeat">
             <h3 class="feature-title"><a href="#native-window-cycling">Native window cycling</a></h3>
-            <p>When Native window cycling is off, quick <kbd>⌘</kbd> <kbd>`</kbd> presses alternate between the app's two most recent windows. When it is on, quick presses move through every window in the selected window order; add <kbd>⇧</kbd> to move in reverse. Most recently focused order is updated when previews appear. Alphabetical and macOS window order remain fixed. The same rules apply to quick presses of Focused app's windows.</p>
+            <p>When Native window cycling is off, each quick <kbd>⌘</kbd> <kbd>`</kbd> goes to the window after the current one in the selected window order, so with Most recently focused or macOS window order, quick presses alternate between the app's two most recent windows on this desktop. When it is on, quick presses move through the app's windows on this desktop in the selected window order; add <kbd>⇧</kbd> to move in reverse. Most recently focused order is updated when previews appear. Alphabetical and macOS window order remain fixed. The same rules apply to quick presses of Focused app's windows, and of All windows, which moves through the windows of all your apps on this desktop.</p>
             <dl class="feature-meta">
               <dt>Settings</dt><dd>General → Ordering → Native window cycling</dd>
               <dt>Status</dt><dd><span class="feature-status">Off by default</span> Optional</dd>
@@ -599,7 +647,7 @@
 
           <article class="feature" id="monitors" data-search="monitors displays screens multi-monitor active monitor only which screen">
             <h3 class="feature-title"><a href="#monitors">Multiple displays</a></h3>
-            <p>Crossway appears on the display containing the focused window, or on the display under the pointer when no window is focused. By default, the app switcher and grid list windows from all displays. Each can instead be limited to the active display.</p>
+            <p>Crossway appears on the display you are working on, the one whose menu bar is active, as the macOS switcher does. By default, the app switcher and grid list windows from all displays. Each can instead be limited to the active display.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd>All monitors, for both</dd>
               <dt>Settings</dt><dd>General → Monitors → Application switcher and Exposé</dd>
@@ -609,7 +657,7 @@
 
           <article class="feature" id="reduce-motion" data-search="reduce motion accessibility animation snap no animation instant">
             <h3 class="feature-title"><a href="#reduce-motion">Reduce Motion</a></h3>
-            <p>When Reduce Motion is enabled in macOS, Crossway removes reveal, slide, and scrolling animations. Brief opacity fades remain for selection and badge changes.</p>
+            <p>When Reduce Motion is enabled in macOS, Crossway removes reveal, slide, and scrolling animations, and when a window opens or closes, the other tiles take their new places at once. Short fades remain for badges, the Carousel dot, a tile's first picture, and tiles that join or leave the window strip. The selection always moves in one frame, as it does in macOS.</p>
             <dl class="feature-meta">
               <dt>Settings</dt><dd>System Settings → Accessibility → Display → Reduce motion</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -625,9 +673,18 @@
             <p class="feature-related">See also <a href="#compatibility-macos">Supported macOS versions</a>.</p>
           </article>
 
+          <article class="feature" id="light-and-dark" data-search="light dark mode appearance theme app icons night">
+            <h3 class="feature-title"><a href="#light-and-dark">Light and Dark</a></h3>
+            <p>Crossway follows your Mac's Light or Dark appearance. When you switch, app icons that have a light and a dark look change with it: running apps' icons within moments, and an app that has quit the next time it appears. The Minimized and Hidden labels look the same in both.</p>
+            <dl class="feature-meta">
+              <dt>Settings</dt><dd>System Settings → Appearance</dd>
+              <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
+            </dl>
+          </article>
+
           <article class="feature" id="screen-sharing-exclusion" data-search="screen sharing recording invisible hidden from capture zoom facetime privacy">
             <h3 class="feature-title"><a href="#screen-sharing-exclusion">Screen-sharing exclusion</a></h3>
-            <p>Crossway asks macOS to leave its panels out of screenshots, recordings, and screen sharing by other apps. It works in our tests, but macOS doesn't guarantee it for every app.</p>
+            <p>Crossway asks macOS to leave its panels out of screenshots, recordings, and screen sharing by other apps. macOS doesn't promise to honor this, so an app you have allowed to record or share your screen may still show the panels while they are open.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -645,7 +702,7 @@
 
           <article class="feature" id="dock-badges" data-search="badge red count unread notifications dock badge number on icon">
             <h3 class="feature-title"><a href="#dock-badges">App-row badges</a></h3>
-            <p>Crossway mirrors each app's Dock badge on its app-row icon. The badge may be a count or a dot. Crossway does not read notifications, and macOS supplies one badge per app rather than per window.</p>
+            <p>Crossway mirrors each app's Dock badge on its app-row icon. Crossway does not read notifications, and macOS supplies one badge per app rather than per window.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -662,9 +719,9 @@
             </dl>
           </article>
 
-          <article class="feature" id="badge-freshness" data-search="badge fresh up to date stale refresh seconds live update while open">
+          <article class="feature" id="badge-freshness" data-search="badge fresh up to date stale refresh shortly live update while open">
             <h3 class="feature-title"><a href="#badge-freshness">Badge refresh</a></h3>
-            <p>A badge change is reflected within 2 seconds while the switcher is open and within 5 seconds between sessions. Badge information comes from the Dock, not from notifications.</p>
+            <p>Crossway picks up a badge change shortly after it appears in the Dock, whether or not the switcher is open.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>App row, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -673,12 +730,22 @@
 
           <article class="feature" id="minimized-badge" data-search="minimized label corner tile badge">
             <h3 class="feature-title"><a href="#minimized-badge">Minimized label</a></h3>
-            <p>A minimized window tile displays a <em>Minimized</em> label over its still or app icon. Activating the tile restores the window from the Dock.</p>
+            <p>A minimized window tile displays a <em>Minimized</em> label over its snapshot or app icon.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>Window strip, grid</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
             <p class="feature-related">See also <a href="#minimized-windows">Minimized windows</a>.</p>
+          </article>
+
+          <article class="feature" id="hidden-badge" data-search="hidden label corner tile badge">
+            <h3 class="feature-title"><a href="#hidden-badge">Hidden label</a></h3>
+            <p>A tile of a hidden app's window displays a <em>Hidden</em> label over its snapshot or app icon, in the same place and style as the Minimized label.</p>
+            <dl class="feature-meta">
+              <dt>Where</dt><dd>Window strip, grid</dd>
+              <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
+            </dl>
+            <p class="feature-related">See also <a href="#hidden-windows">Hidden windows</a>.</p>
           </article>
 
         </div>
@@ -689,18 +756,18 @@
         <div class="window-body">
           <p class="feature-category-lede">All Settings controls, in window order, with choices and defaults.</p>
 
-          <article class="feature" id="settings-window" data-search="settings preferences window open settings cmd comma ⌘, tabs general scaling keybindings optional footer version donate">
+          <article class="feature" id="settings-window" data-search="settings preferences window open settings cmd comma ⌘, tabs general scaling keybindings optional manage footer version donate">
             <h3 class="feature-title"><a href="#settings-window">Settings</a></h3>
-            <p>Open Settings from the Crossway menu, or press <kbd>⌘</kbd> <kbd>,</kbd> while Crossway is frontmost. The window has General, Scaling, Keybindings, and Optional tabs. Most changes apply the next time Crossway opens. Scaling changes also appear in the Settings preview while you drag.</p>
+            <p>Open Settings from the Crossway menu. The window has General, Scaling, Keybindings, Optional, and Manage tabs, with the version and a Donate button at the bottom. Most changes apply the next time the switcher opens. Scaling changes also appear in the Settings preview while you drag.</p>
             <dl class="feature-meta">
-              <dt>Where</dt><dd>Menu bar → Settings, or <kbd>⌘</kbd> <kbd>,</kbd></dd>
+              <dt>Where</dt><dd>Menu bar → Settings</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
           </article>
 
           <div class="settings-tab" id="general-tab">
             <h3 class="feature-title settings-tab-title"><a href="#general-tab">General</a></h3>
-            <p class="feature-category-lede">Monitors, preview timing and placement, ordering, and startup.</p>
+            <p class="feature-category-lede">Monitors, desktops, preview placement, animation and timing, and ordering.</p>
 
             <article class="feature feature-setting" id="settings-monitors" data-search="monitors displays screens active monitor only all monitors general">
               <h4 class="feature-title"><a href="#settings-monitors">Monitors</a></h4>
@@ -718,15 +785,33 @@
               <p class="feature-related">See <a href="#monitors">Multiple displays</a>.</p>
             </article>
 
-            <article class="feature feature-setting" id="previews-timing" data-search="previews delay timing show delay window preview show delay expose exposé show delay grid delay animation speed reveal presets fluid fast custom alignment window alignment">
-              <h4 class="feature-title"><a href="#previews-timing">Previews</a></h4>
-              <p class="feature-path">Settings → General → Previews</p>
-              <p>Sets window-strip alignment and timing. Fluid and Fast set all three delays and the animation speed; Custom uses the slider values.</p>
+            <article class="feature feature-setting" id="settings-desktops" data-search="desktops spaces mission control this desktop only all desktops current desktop other desktops general">
+              <h4 class="feature-title"><a href="#settings-desktops">Desktops</a></h4>
+              <p class="feature-path">Settings → General → Desktops</p>
+              <p>Controls which desktops supply windows. The app switcher and the grid each have their own choice. With This desktop only, windows on your other desktops are left out, and the app switcher also leaves out apps whose windows are all on other desktops. Minimized windows follow Include minimized windows either way. The help button beside each row names the shortcuts it covers.</p>
               <div class="features-table-wrap">
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
                   <tbody>
-                  <tr><th scope="row">Window alignment</th><td>Left, Center, Under app</td><td>Left</td></tr>
+                  <tr><th scope="row">Application switcher</th><td>This desktop only, All desktops</td><td>All desktops</td></tr>
+                  <tr><th scope="row">Exposé</th><td>This desktop only, All desktops</td><td>All desktops</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Exposé depends on the grid master switch; see <a href="#settings-expose">Exposé settings</a>.</p>
+              <p class="feature-related">See <a href="#other-space-windows">Windows on other Spaces</a>.</p>
+            </article>
+
+            <article class="feature feature-setting" id="previews-timing" data-search="previews delay timing show delay window preview show delay expose exposé show delay grid delay animation speed reveal presets fluid fast custom alignment window alignment preview pane animation motion slide carousel">
+              <h4 class="feature-title"><a href="#previews-timing">Previews</a></h4>
+              <p class="feature-path">Settings → General → Previews</p>
+              <p>Sets window-strip alignment, its animation and timing. Fluid and Fast set all three delays and the animation speed; Custom uses the slider values.</p>
+              <div class="features-table-wrap">
+                <table class="settings-table">
+                  <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
+                  <tbody>
+                  <tr><th scope="row">Window alignment</th><td>Left, Center, Under app</td><td>Under app</td></tr>
+                  <tr><th scope="row">Preview pane animation</th><td>Slide, Carousel</td><td>Slide</td></tr>
                   <tr><th scope="row">UX presets</th><td>Fluid, Fast, Custom</td><td>Fluid</td></tr>
                   <tr><th scope="row">Switcher show delay</th><td>0 to 1.00 s, in steps of 0.01</td><td>0.10 s</td></tr>
                   <tr><th scope="row">Window preview show delay</th><td>0 to 2.00 s, in steps of 0.1</td><td>0.40 s</td></tr>
@@ -735,8 +820,9 @@
                   </tbody>
                 </table>
               </div>
-              <p>Fast sets every delay and the animation to 0 s. Animation speed sets the duration of the window-strip reveal. The switcher show delay covers <kbd>⌘</kbd> <kbd>Tab</kbd> and <kbd>⌘</kbd> <kbd>`</kbd>; the exposé show delay covers the two grid shortcuts and is measured from the keypress, not added to the switcher's. The grid is built during that wait, so a longer delay gives its previews more time to arrive before you see them. Exposé show delay depends on the grid master switch; see <a href="#settings-expose">Exposé settings</a>.</p>
-              <p class="feature-related">See <a href="#hold-to-reveal">Holding the shortcut</a> and <a href="#preview-alignment">Preview alignment</a>.</p>
+              <p>Fast sets every delay and the animation to 0 s. Animation speed sets the duration of the window-strip reveal. The switcher show delay covers <kbd>⌘</kbd> <kbd>Tab</kbd> and <kbd>⌘</kbd> <kbd>`</kbd>; the exposé show delay covers the two grid shortcuts and is measured from the keypress, not added to the switcher's. The grid is built during that wait. With a long enough delay, its new snapshots and live previews start before you see it, so it opens with fresher previews. Exposé show delay depends on the grid master switch; see <a href="#settings-expose">Exposé settings</a>.</p>
+              <p>Preview pane animation is dimmed unless Window alignment is Center or Under app.</p>
+              <p class="feature-related">See <a href="#hold-to-reveal">Holding the shortcut</a>, <a href="#preview-alignment">Preview alignment</a>, and <a href="#preview-motion">Preview pane animation</a>.</p>
             </article>
 
             <article class="feature feature-setting" id="settings-ordering" data-search="ordering order apps by order windows by most recently used alphabetical macos window order native window cycling">
@@ -753,51 +839,34 @@
                   </tbody>
                 </table>
               </div>
-              <p>The help button beside Native window cycling describes its behavior with the selected window order.</p>
+              <p>The help button beside Native window cycling describes it on and off, with your current choice highlighted.</p>
               <p class="feature-related">See <a href="#app-order">Order of apps</a>, <a href="#window-order">Order of windows</a>, and <a href="#native-window-cycling">Native window cycling</a>.</p>
-            </article>
-
-            <article class="feature feature-setting" id="settings-startup" data-search="startup launch at login auto-update automatically check for updates frequency check now hours days weeks months">
-              <h4 class="feature-title"><a href="#settings-startup">Startup</a></h4>
-              <p class="feature-path">Settings → General → Startup and updates</p>
-              <p>Controls launch at login and update checks.</p>
-              <div class="features-table-wrap">
-                <table class="settings-table">
-                  <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
-                  <tbody>
-                  <tr><th scope="row">Launch at login</th><td>On or off</td><td>On</td></tr>
-                  <tr><th scope="row">Auto-update</th><td>On or off</td><td>Off</td></tr>
-                  <tr><th scope="row">Frequency</th><td>1 to 999 hours, days, weeks, or months</td><td>1 week</td></tr>
-                  <tr><th scope="row">Check now</th><td>Button</td><td></td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p>Auto-update performs a metadata check only. A month is treated as 30 days. Check now performs an immediate check.</p>
-              <p class="feature-related">See <a href="#update-checks">Update checks</a>.</p>
             </article>
 
           </div>
 
           <div class="settings-tab" id="scaling-tab">
             <h3 class="feature-title settings-tab-title"><a href="#scaling-tab">Scaling</a></h3>
-            <p class="feature-category-lede">Independent sizes for the app row, window strip, and grid.</p>
+            <p class="feature-category-lede">Independent sizes for the app row, window strip, and grid, and for their text.</p>
 
-            <article class="feature feature-setting" id="settings-scaling" data-search="scaling scale size interface scale window preview size exposé preview size bigger smaller">
+            <article class="feature feature-setting" id="settings-scaling" data-search="scaling scale size application switcher interface scale app name text size window preview size title text size exposé preview size bigger smaller">
               <h4 class="feature-title"><a href="#settings-scaling">Scaling</a></h4>
               <p class="feature-path">Settings → Scaling</p>
-              <p>The tab has three sections. Scaling holds Interface scale and Window preview size. Exposé: All windows and Exposé: Focused app's windows each hold a preview size, an app icon size, and a title text size. Every slider is independent, so the app row, the window strip, and each grid can be sized on its own. The preview panel updates while you drag. Crossway uses the new values the next time it opens.</p>
+              <p>Application switcher sizes the app row, its app names, the window strip and its titles; each Exposé section sizes its grid's previews, app icons and titles. Every slider is independent, except that Focused app's windows' Preview size follows the All windows one until you change it. Each has a reset button that sets it back to 1.0. On a large display, the window previews and Exposé are also drawn larger to suit the screen, on top of these values, while the app row stays the size of the macOS switcher.</p>
               <div class="features-table-wrap">
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
                   <tbody>
-                  <tr><th scope="row">Interface scale</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
-                  <tr><th scope="row">Window preview size</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
-                  <tr><th scope="row">Preview size (Exposé: All windows)</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
-                  <tr><th scope="row">App icon size (Exposé: All windows)</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
-                  <tr><th scope="row">Title text size (Exposé: All windows)</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
-                  <tr><th scope="row">Preview size (Exposé: Focused app's windows)</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
-                  <tr><th scope="row">App icon size (Exposé: Focused app's windows)</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
-                  <tr><th scope="row">Title text size (Exposé: Focused app's windows)</th><td>0.5 to 2.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">Interface scale</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">App name text size</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">Window preview size</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">Title text size (Application switcher)</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">Preview size (Exposé: All windows)</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">App icon size (Exposé: All windows)</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">Title text size (Exposé: All windows)</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">Preview size (Exposé: Focused app's windows)</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">App icon size (Exposé: Focused app's windows)</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
+                  <tr><th scope="row">Title text size (Exposé: Focused app's windows)</th><td>0.5 to 3.0, in steps of 0.05</td><td>1.0</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -819,12 +888,12 @@
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
                   <tbody>
-                  <tr><th scope="row">Switch apps</th><td>On or off, plus any shortcut you record</td><td>On, ⌘ Tab</td></tr>
-                  <tr><th scope="row">Switch windows</th><td>On or off, plus any shortcut you record</td><td>On, ⌘ `</td></tr>
+                  <tr><th scope="row">Switch apps</th><td>On or off, plus a shortcut you record</td><td>On, ⌘ Tab</td></tr>
+                  <tr><th scope="row">Switch windows</th><td>On or off, plus a shortcut you record</td><td>On, ⌘ `</td></tr>
                   </tbody>
                 </table>
               </div>
-              <p>Click a recorder and press a shortcut; press Esc to cancel. Recording a shortcut already in use moves it to the new command and leaves the other command unbound. A partial conflict displays a ⚠ warning without changing either shortcut. A disabled command retains its shortcut.</p>
+              <p>Click Record and press a shortcut that includes <kbd>⌘</kbd>, <kbd>⌥</kbd> or <kbd>⌃</kbd>; press Esc to cancel. Recording a shortcut already in use moves it to the new command and leaves the other command unbound. A partial conflict displays a ⚠ warning without changing either shortcut. A disabled command retains its shortcut.</p>
               <p class="feature-related">See <a href="#custom-shortcuts">Custom shortcuts</a>.</p>
             </article>
 
@@ -836,8 +905,8 @@
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
                   <tbody>
-                  <tr><th scope="row">All windows</th><td>On or off, plus any shortcut you record</td><td>On, ⌥ Tab</td></tr>
-                  <tr><th scope="row">Focused app's windows</th><td>On or off, plus any shortcut you record</td><td>On, ⌥ `</td></tr>
+                  <tr><th scope="row">All windows</th><td>On or off, plus a shortcut you record</td><td>On, ⌥ Tab</td></tr>
+                  <tr><th scope="row">Focused app's windows</th><td>On or off, plus a shortcut you record</td><td>On, ⌥ `</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -862,12 +931,28 @@
 
           <div class="settings-tab" id="optional-tab">
             <h3 class="feature-title settings-tab-title"><a href="#optional-tab">Optional</a></h3>
-            <p class="feature-category-lede">Live capture, background capture, blur, grid, window inclusion, and app-row options.</p>
+            <p class="feature-category-lede">Grid, live previews, background capture, window inclusion, and blur.</p>
+
+            <article class="feature feature-setting" id="settings-expose" data-search="exposé expose windows-only previews enable grid scope all monitors active monitor only window count counter windows out of view at bottom more optional">
+              <h4 class="feature-title"><a href="#settings-expose">Exposé (windows-only previews)</a></h4>
+              <p class="feature-path">Settings → Optional → Exposé (windows-only previews)</p>
+              <p>Controls the grid and its count of windows out of view. When Enable Exposé is off, the window counter and every Exposé setting on the other tabs are dimmed, and all keep their values.</p>
+              <div class="features-table-wrap">
+                <table class="settings-table">
+                  <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
+                  <tbody>
+                  <tr><th scope="row">Enable Exposé</th><td>On or off</td><td>On</td></tr>
+                  <tr><th scope="row">Show counter for windows out of view at bottom</th><td>On or off</td><td>On</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="feature-related">See <a href="#windows-only-previews">Grid master switch</a>, <a href="#expose-window-count">Windows out of view</a>, and <a href="#monitors">Multiple displays</a>.</p>
+            </article>
 
             <article class="feature feature-setting" id="settings-live-previews" data-search="live previews enable live previews application switcher windows-only previews background capture capture window previews in the background optional">
               <h4 class="feature-title"><a href="#settings-live-previews">Previews</a></h4>
               <p class="feature-path">Settings → Optional → Previews</p>
-              <p>Controls live feeds by surface and still capture between sessions. The per-surface switches depend on Enable live previews. Exposé also depends on the grid master switch.</p>
+              <p>Turns live previews on or off for the app switcher and the grid, and background snapshots on or off. A panel whose switch is off shows snapshots taken as its previews open. The Application switcher and Exposé switches depend on Enable live previews, and Exposé also depends on the grid master switch.</p>
               <div class="features-table-wrap">
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
@@ -879,14 +964,30 @@
                   </tbody>
                 </table>
               </div>
-              <p>Background capture is independent of live previews. When enabled, it refreshes stills at launch and during normal app activity. When disabled, stills are captured only while the switcher is open. The help button beside Enable live previews describes the macOS recording indicator.</p>
+              <p>Background capture works whether live previews are on or off. The help button beside Enable live previews explains the macOS recording indicator.</p>
               <p class="feature-related">See <a href="#live-previews">Live previews</a> and <a href="#background-capture">Background capture</a>.</p>
+            </article>
+
+            <article class="feature feature-setting" id="settings-window-inclusion" data-search="window inclusion include minimized windows minimised include hidden windows hidden optional">
+              <h4 class="feature-title"><a href="#settings-window-inclusion">Window inclusion</a></h4>
+              <p class="feature-path">Settings → Optional → Window inclusion</p>
+              <p>Controls whether minimized windows and the windows of hidden apps appear in Crossway.</p>
+              <div class="features-table-wrap">
+                <table class="settings-table">
+                  <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
+                  <tbody>
+                  <tr><th scope="row">Include minimized windows</th><td>On or off</td><td>On</td></tr>
+                  <tr><th scope="row">Include hidden windows</th><td>On or off</td><td>On</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="feature-related">See <a href="#minimized-windows">Minimized windows</a> and <a href="#hidden-windows">Hidden windows</a>.</p>
             </article>
 
             <article class="feature feature-setting" id="settings-background-blur" data-search="background blur dim frosted blur amount application switcher windows-only previews optional">
               <h4 class="feature-title"><a href="#settings-background-blur">Background blur</a></h4>
               <p class="feature-path">Settings → Optional → Background blur</p>
-              <p>Controls the background effect separately for the app switcher and grid. Blur amount is available when either surface is enabled.</p>
+              <p>Controls the background effect separately for the app switcher and the grid. Blur amount is available while either one is on.</p>
               <div class="features-table-wrap">
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
@@ -900,49 +1001,43 @@
               <p class="feature-related">See <a href="#background-blur">Background blur</a>.</p>
             </article>
 
-            <article class="feature feature-setting" id="settings-expose" data-search="exposé expose windows-only previews enable grid scope all monitors active monitor only optional">
-              <h4 class="feature-title"><a href="#settings-expose">Exposé (windows-only previews)</a></h4>
-              <p class="feature-path">Settings → Optional → Exposé (windows-only previews)</p>
-              <p>Controls the grid. When it is off, the two Exposé keybindings and their enable switches, Exposé live previews, Exposé blur, the Exposé display scope under General → Monitors, the Exposé show delay under General → Previews, and all six Exposé sliders under Scaling are disabled. Their values are retained.</p>
+          </div>
+
+          <div class="settings-tab" id="manage-tab">
+            <h3 class="feature-title settings-tab-title"><a href="#manage-tab">Manage</a></h3>
+            <p class="feature-category-lede">How Crossway starts and how it checks for updates.</p>
+
+            <article class="feature feature-setting" id="settings-startup" data-search="startup launch at login open at login manage">
+              <h4 class="feature-title"><a href="#settings-startup">Startup</a></h4>
+              <p class="feature-path">Settings → Manage → Startup</p>
+              <p>Controls whether Crossway opens when you log in.</p>
               <div class="features-table-wrap">
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
                   <tbody>
-                  <tr><th scope="row">Enable Exposé</th><td>On or off</td><td>On</td></tr>
+                  <tr><th scope="row">Launch at login</th><td>On or off</td><td>On</td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="feature-related">See <a href="#windows-only-previews">Grid master switch</a> and <a href="#monitors">Multiple displays</a>.</p>
+              <p class="feature-related">See <a href="#launch-at-login">Launch at login</a>.</p>
             </article>
 
-            <article class="feature feature-setting" id="settings-window-inclusion" data-search="window inclusion include minimized windows minimised optional">
-              <h4 class="feature-title"><a href="#settings-window-inclusion">Window inclusion</a></h4>
-              <p class="feature-path">Settings → Optional → Window inclusion</p>
-              <p>Controls whether minimized windows appear in Crossway.</p>
+            <article class="feature feature-setting" id="settings-updates" data-search="updates auto-update automatically check for updates frequency how often check now hours days weeks months manage">
+              <h4 class="feature-title"><a href="#settings-updates">Updates</a></h4>
+              <p class="feature-path">Settings → Manage → Updates</p>
+              <p>Controls update checks. Frequency sits beside Auto-update, and Check now sits on the row below.</p>
               <div class="features-table-wrap">
                 <table class="settings-table">
                   <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
                   <tbody>
-                  <tr><th scope="row">Include minimized windows</th><td>On or off</td><td>On</td></tr>
+                  <tr><th scope="row">Auto-update</th><td>On or off</td><td>Off</td></tr>
+                  <tr><th scope="row">Frequency</th><td>1 to 999 hours, days, weeks, or months</td><td>1 week</td></tr>
+                  <tr><th scope="row">Check now</th><td>Button</td><td></td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="feature-related">See <a href="#minimized-windows">Minimized windows</a>.</p>
-            </article>
-
-            <article class="feature feature-setting" id="settings-app-rows" data-search="number of app rows single-row app switcher macos native wrap rows optional">
-              <h4 class="feature-title"><a href="#settings-app-rows">Number of app rows</a></h4>
-              <p class="feature-path">Settings → Optional → Number of app rows</p>
-              <p>Controls whether app icons fit on one row or wrap at full size.</p>
-              <div class="features-table-wrap">
-                <table class="settings-table">
-                  <thead><tr><th scope="col">Control</th><th scope="col">Choices or range</th><th scope="col">Default</th></tr></thead>
-                  <tbody>
-                  <tr><th scope="row">Single-row app switcher (macOS native)</th><td>On or off</td><td>On</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="feature-related">See <a href="#single-row-app-switcher">Single-row app switcher</a>.</p>
+              <p>Auto-update performs a metadata check only. A month is treated as 30 days.</p>
+              <p class="feature-related">See <a href="#update-checks">Update checks</a>.</p>
             </article>
 
           </div>
@@ -955,11 +1050,11 @@
         <div class="window-body">
           <p class="feature-category-lede">Permissions, window capture, local storage, and network access. See the shorter <a href="../#privacy">Privacy</a> summary on the homepage.</p>
 
-          <article class="feature" id="accessibility-permission" data-search="accessibility permission privacy security system settings trusted grant">
+          <article class="feature" id="accessibility-permission" data-search="accessibility permission privacy security system settings trusted grant device control data access">
             <h3 class="feature-title"><a href="#accessibility-permission">Accessibility permission</a></h3>
-            <p>Accessibility permission lets Crossway intercept its shortcuts and activate the selected app or window. Grant it in System Settings → Privacy &amp; Security → Accessibility. Crossway detects the grant without restarting.</p>
+            <p>Accessibility permission lets Crossway intercept its shortcuts and activate the selected app or window. Grant it in System Settings → Privacy &amp; Security → Accessibility. Newer macOS calls it Device Control and Data Access. Crossway detects the grant without restarting.</p>
             <dl class="feature-meta">
-              <dt>Where</dt><dd>System Settings → Privacy &amp; Security → Accessibility</dd>
+              <dt>Where</dt><dd>System Settings → Privacy &amp; Security → Accessibility, or Device Control and Data Access on newer macOS</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span> Required</dd>
             </dl>
             <p class="feature-related">See also <a href="#onboarding">Guided setup</a>.</p>
@@ -967,35 +1062,35 @@
 
           <article class="feature" id="screen-recording-permission" data-search="screen recording permission privacy previews capture relaunch grant">
             <h3 class="feature-title"><a href="#screen-recording-permission">Screen Recording permission</a></h3>
-            <p>Screen Recording permission lets Crossway capture window stills and live feeds. Without it, tiles display app icons only. Grant it in System Settings → Privacy &amp; Security → Screen Recording. Crossway relaunches once after the permission is granted, as required by macOS.</p>
+            <p>Screen Recording permission lets Crossway capture windows, for snapshots and live feeds. Until both permissions are granted, Crossway shows only its setup and your shortcuts stay with macOS. Grant it in System Settings → Privacy &amp; Security → Screen Recording. Crossway relaunches once after the permission is granted, as required by macOS.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd>System Settings → Privacy &amp; Security → Screen Recording</dd>
-              <dt>Status</dt><dd><span class="feature-status">Always</span> Required for previews</dd>
+              <dt>Status</dt><dd><span class="feature-status">Always</span> Required</dd>
             </dl>
             <p class="feature-related">See also <a href="#capture-indicator">Recording indicator</a> and <a href="#memory-only-capture">Memory-only window captures</a>.</p>
           </article>
 
           <article class="feature" id="onboarding" data-search="onboarding first launch setup wizard guided permissions in order launch at login auto-update">
             <h3 class="feature-title"><a href="#onboarding">Guided setup</a></h3>
-            <p>On first launch, setup requests Accessibility and then Screen Recording permission. It detects each grant automatically, then presents Launch at login and Auto-update options. Setup opens again if a required permission is later removed.</p>
+            <p>On first launch, setup asks for Accessibility and then Screen Recording permission and notices each grant on its own. Below them it offers Launch at login and Auto-update. Setup opens again if a required permission is later removed.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
-            <p class="feature-related">See also <a href="#settings-startup">Startup</a> in the Settings reference.</p>
+            <p class="feature-related">See also <a href="#settings-startup">Startup</a> and <a href="#settings-updates">Updates</a> in the Settings reference.</p>
           </article>
 
           <article class="feature" id="memory-only-capture" data-search="memory only no disk pictures pixels cache privacy stored nothing written">
             <h3 class="feature-title"><a href="#memory-only-capture">Memory-only window captures</a></h3>
-            <p>Window stills remain in memory and are never written to disk. They are kept between switching sessions and associated with the specific window that produced them. Settings are stored separately in the standard macOS preferences file; see <a href="#settings-storage">Stored settings</a>.</p>
+            <p>Window snapshots stay in memory and are never written to disk. They are kept between uses of the switcher, and each one is tied to the window it shows. Settings are stored separately in the standard macOS preferences file; see <a href="#settings-storage">Stored settings</a>.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
-            <p class="feature-related">See also <a href="#permission-revocation">Permission revocation</a> and <a href="#screen-sharing-exclusion">Screen-sharing exclusion</a>.</p>
+            <p class="feature-related">See also <a href="#permission-revocation">Removing a permission</a> and <a href="#screen-sharing-exclusion">Screen-sharing exclusion</a>.</p>
           </article>
 
-          <article class="feature" id="permission-revocation" data-search="revoke permission remove take away purge clear pictures stop">
-            <h3 class="feature-title"><a href="#permission-revocation">Permission revocation</a></h3>
-            <p>Removing Accessibility or Screen Recording permission clears all captured stills the next time Crossway checks its permissions, such as when you open Crossway. Crossway remains unavailable until the required permission is restored.</p>
+          <article class="feature" id="permission-revocation" data-search="revoke permission remove take away purge clear pictures snapshot stop">
+            <h3 class="feature-title"><a href="#permission-revocation">Removing a permission</a></h3>
+            <p>Crossway checks both permissions regularly while it runs, and whenever you press a switcher shortcut or open Crossway. When a check finds Accessibility or Screen Recording permission removed, Crossway clears every snapshot at once, stops capturing, and opens setup again. Crossway remains unavailable until the required permission is restored. If you turn Screen Recording off while Crossway is running, macOS stops new snapshots right away and Crossway opens setup the next time it starts.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
@@ -1003,16 +1098,15 @@
 
           <article class="feature" id="locked-screen" data-search="locked screen lock capture paused sleep unlock">
             <h3 class="feature-title"><a href="#locked-screen">Screen lock</a></h3>
-            <p>Crossway does not capture windows while the Mac is locked. It refreshes its stills after the Mac is unlocked.</p>
+            <p>The switcher does not open while the Mac is locked, and Crossway captures nothing then.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
-            <p class="feature-related">See also <a href="#background-capture">Background capture</a>.</p>
           </article>
 
           <article class="feature" id="capture-indicator" data-search="purple indicator recording indicator menu bar screen is being captured system privacy">
             <h3 class="feature-title"><a href="#capture-indicator">Recording indicator</a></h3>
-            <p>macOS shows its purple recording indicator while live previews are running. On macOS 26 and 27 it also appears briefly each time Crossway captures a still, so with live previews off that is the only time it appears.</p>
+            <p>macOS shows its purple recording indicator while a live feed runs. With live previews on, holding any Crossway shortcut turns it on as its panel appears. It normally stays on until you let go, and can linger for a couple of seconds after, longer when an app is slow to answer. Crossway throws away anything captured in that time. On macOS 26 and 27 it also comes on briefly each time Crossway takes a snapshot: as the previews open, and, with Background capture on, just after Crossway starts, after you switch away from a window, when a window it has no snapshot of opens or comes to the front, when Light/Dark mode switches, and when macOS resizes windows after you connect or disconnect a display.</p>
             <dl class="feature-meta">
               <dt>Settings</dt><dd>Optional → Previews</dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -1039,7 +1133,7 @@
 
           <article class="feature" id="settings-storage" data-search="storage preferences plist userdefaults what is stored settings file data">
             <h3 class="feature-title"><a href="#settings-storage">Stored settings</a></h3>
-            <p>Crossway stores preferences in its standard macOS preferences file: shortcuts, timing, scales, ordering, display choices, optional settings, update schedule, and setup status. It also stores a process identifier used to keep one copy running. The file contains no window stills, titles, or switching history.</p>
+            <p>Crossway stores preferences in its standard macOS preferences file: shortcuts, timing, scales, ordering, display choices, optional settings, update schedule, and setup status. It also stores a process identifier used to keep one copy running. When an update changes a default, a setting at its default moves to the new one. Launch at login and Auto-update keep what they are, as do the UX preset and the Focused app's windows preview size once you have chosen them, and the three delays and the animation speed while the preset is Fast or Custom. The file contains no window snapshots, titles, or switching history.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
@@ -1047,7 +1141,7 @@
 
           <article class="feature" id="one-request" data-search="network request internet connection github api update check only request metadata https">
             <h3 class="feature-title"><a href="#one-request">Update-check request</a></h3>
-            <p>A manual or scheduled update check makes one HTTPS request for public release metadata. Crossway adds no user or device identifier. It compares the response with the running version and does not retain the response. Homepage and Donate open URLs in the default browser; Crossway does not fetch those pages.</p>
+            <p>A manual or scheduled update check makes one HTTPS request for public release metadata. Crossway adds no user or device identifier. It compares the answer with the running version and keeps nothing. Homepage and Donate open URLs in the default browser; Crossway does not fetch those pages.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
@@ -1064,7 +1158,7 @@
 
           <article class="feature" id="menu-bar-only" data-search="menu bar app no dock icon lives in the menu bar icon background">
             <h3 class="feature-title"><a href="#menu-bar-only">Menu bar app</a></h3>
-            <p>Crossway has no Dock icon or main window. It runs from a menu bar icon and opens a window only for Settings.</p>
+            <p>Crossway runs from a menu bar icon and has no main window. While Settings, setup, or an update alert is open, it shows a Dock icon, which goes away when you close them.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
@@ -1072,7 +1166,7 @@
 
           <article class="feature" id="status-menu" data-search="menu items settings check for updates homepage donate quit cmd q cmd comma">
             <h3 class="feature-title"><a href="#status-menu">Status menu</a></h3>
-            <p>The status menu contains Settings (<kbd>⌘</kbd> <kbd>,</kbd> while Crossway is frontmost), Check for Updates, Homepage, Donate, and Quit Crossway (<kbd>⌘</kbd> <kbd>Q</kbd>). Homepage and Donate open in the default browser.</p>
+            <p>The status menu contains Settings, Check for Updates, Homepage, Donate, and Quit Crossway.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
             </dl>
@@ -1081,12 +1175,12 @@
 
           <article class="feature" id="update-checks" data-search="update check for updates check now auto-update automatic new version download alert latest release">
             <h3 class="feature-title"><a href="#update-checks">Update checks</a></h3>
-            <p>Check for Updates in the menu and Check now in Settings perform an immediate check. The result reports that Crossway is current, identifies an available version and release date, or reports a failed check. Auto-update uses the selected schedule and displays an alert only when a new version is available. Download opens the release in the default browser.</p>
+            <p>Check for Updates in the menu and Check now in Settings perform an immediate check. The result reports that Crossway is current, identifies an available version and release date, or reports a failed check. Auto-update uses the selected schedule and displays an alert only when a new version is available. Download gets the new version in your default browser.</p>
             <dl class="feature-meta">
-              <dt>Where</dt><dd>Menu bar → Check for Updates; Settings → General → Startup and updates</dd>
+              <dt>Where</dt><dd>Menu bar → Check for Updates; Settings → Manage → Updates</dd>
               <dt>Status</dt><dd><span class="feature-status">Off by default</span> Auto-update is opt-in; manual checks are always available</dd>
             </dl>
-            <p class="feature-related">See also <a href="#no-auto-install">Manual installation</a> and <a href="#settings-startup">Startup</a>.</p>
+            <p class="feature-related">See also <a href="#no-auto-install">Manual installation</a> and <a href="#settings-updates">Updates</a>.</p>
           </article>
 
           <article class="feature" id="no-auto-install" data-search="auto install automatic download install itself replace helper daemon background">
@@ -1102,7 +1196,7 @@
             <p>Crossway uses the standard macOS login-item service. It appears in System Settings → General → Login Items and can be disabled there or in Crossway Settings.</p>
             <dl class="feature-meta">
               <dt>Default</dt><dd>On</dd>
-              <dt>Settings</dt><dd>General → Startup and updates → Launch at login</dd>
+              <dt>Settings</dt><dd>Manage → Startup → Launch at login</dd>
               <dt>Status</dt><dd><span class="feature-status">On by default</span> Optional</dd>
             </dl>
           </article>
@@ -1117,7 +1211,7 @@
 
           <article class="feature" id="agent-skill" data-search="agent skill ai agent install update helper skill.md claude">
             <h3 class="feature-title"><a href="#agent-skill">Optional Agent Skill</a></h3>
-            <p>The optional Crossway Agent Skill can install or replace the app when invoked from a compatible local agent. It presents a plan and requests confirmation before changing the installation. The skill is separate from Crossway and adds no helper, unattended update process, or app network access.</p>
+            <p>The optional Crossway Agent Skill can install or replace the app when invoked from a compatible local agent. It presents a plan and requests confirmation before changing the installation. The skill is separate from Crossway and adds no background helper, unattended update process, or app network access.</p>
             <dl class="feature-meta">
               <dt>Status</dt><dd><span class="feature-status">Optional</span> Separate from the app</dd>
             </dl>
@@ -1150,7 +1244,7 @@
 
           <article class="feature" id="download-and-install" data-search="download install zip applications drag notarized gatekeeper github release outside app store">
             <h3 class="feature-title"><a href="#download-and-install">Download and installation</a></h3>
-            <p>Download the signed and notarized zip from the public releases page. Expand it, then move Crossway to Applications. Crossway is not distributed through the App Store because its shortcut interception and window-capture permissions are not available to App Store applications.</p>
+            <p>Download the signed and notarized zip from the public releases page. Expand it, then move Crossway to Applications. Crossway is not on the App Store because App Store apps can't take over <kbd>⌘</kbd> <kbd>Tab</kbd> or bring other apps' windows forward.</p>
             <dl class="feature-meta">
               <dt>Where</dt><dd><a href="../#download">Download</a></dd>
               <dt>Status</dt><dd><span class="feature-status">Always</span></dd>
@@ -1176,7 +1270,7 @@
       &ensp;·&ensp;
       <a href="../contact/">Contact</a>
     </p>
-    <p class="fineprint">© 2026 Crossway&ensp;·&ensp;Version 2.0&ensp;·&ensp;No analytics on this page.</p>
+    <p class="fineprint">© 2026 Crossway&ensp;·&ensp;Version 2.1&ensp;·&ensp;No analytics on this page.</p>
   </footer>
 
 </main>
