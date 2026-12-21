@@ -2775,9 +2775,10 @@
      Left alone, the demo demonstrates itself: an autopilot taps the
      same shortcuts a visitor clicks, at a visitor's pace (a little uneven,
      as a hand is), through seven scenes that use all four shortcuts. It
-     opens on ⌘Tab with its previews, then shows the All windows grid
-     about seven and a half seconds in, the view a visitor from Windows knows from
-     Alt+Tab, and goes on through ⌘`, ⌥` and the rest. Each commit moves one window and its app to the
+     opens on ⌘` twice through Safari's windows, Tab to Terminal and ⌘`
+     once into its previews, then shows the All windows grid about ten
+     seconds in, the view a visitor from Windows knows from Alt+Tab, and
+     goes on through ⌥` and the rest. Each commit moves one window and its app to the
      front of the MRU, and the LAST FIVE are ordered so the desktop ends
      EXACTLY where it started: the loop ends in the state it began in and
      runs again from there, with no reset and no jump. Only windows of
@@ -2815,10 +2816,11 @@
        two minimized). That is the desktop it started on. Everything
        before those four is free, which is what leaves the boxes room to
        alternate.
-       1. VIEW APPLICATIONS: ⌘Tab to Terminal, its previews opening under
-       it, then ⌘` to its second window, which comes forward. Short, so
-       the grid follows about seven and a half seconds in. */
-    { hold: "cmd", taps: [{ key: "tab", app: "terminal" }, { key: "tick", win: "tm2" }] },
+       1. VIEW APPLICATIONS: ⌘` twice through Safari's windows (counted,
+       not named: the second is the minimized one only while minimized
+       windows are included), Tab to Terminal, its previews opening, and
+       ⌘` once to its second window, which comes forward. */
+    { hold: "cmd", taps: [{ key: "tick", min: 2 }, { key: "tab", app: "terminal" }, { key: "tick", win: "tm2" }] },
     /* 2. VIEW WINDOWS: ⌥Tab, every window, three along to the film. It
        is seen playing in its tile, and letting go brings the mostly
        hidden window forward. */
@@ -2882,14 +2884,15 @@
      a hurried pace is over before they have found the keys. */
   /* `first` is the wait from the demo coming into view to the modifier
      going down; with `hold` and SHOW_DELAY it puts Crossway's switcher
-     on the screen 1.5 s after the visitor can see the demo. `rest` is
+     on the screen 0.7 s after the visitor can see the demo, about a
+     second after the page opens. `rest` is
      the pause after a scene commits before the next modifier goes down,
-     so close-to-open is rest + hold + SHOW_DELAY, 1.5 s too: the pause
+     so close-to-open is rest + hold + SHOW_DELAY, 1.5 s: the pause
      between one switcher closing and the next opening is as much a part
      of the lesson as the taps. The taps and the settle carry the
      teaching cadence — those are the parts a visitor is meant to
      follow. */
-  var DEMO_PACE = { first: 800, hold: 600, tap: 1440, jitter: 264, settle: 1920, rest: 800 };
+  var DEMO_PACE = { first: 0, hold: 600, tap: 1440, jitter: 264, settle: 1920, rest: 800 };
   /* No scene needs more taps than this; a target that never comes
      (a rearranged desktop) is given up on rather than tapped forever. */
   var DEMO_MAX_TAPS = 16;
