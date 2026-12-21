@@ -127,15 +127,16 @@
         <details class="features-toc-disclosure" open>
         <summary class="features-toc-summary">Jump to a section</summary>
         <ol class="features-toc-list">
-          <li><a href="#get-around">Get around</a></li>
-          <li><a href="#while-the-switcher-is-open">While the switcher is open</a></li>
-          <li><a href="#windows-and-previews">Windows and previews</a></li>
-          <li><a href="#layout-and-display">Layout and display</a></li>
-          <li><a href="#badges">Badges</a></li>
-          <li><a href="#settings-reference">Settings reference</a></li>
-          <li><a href="#privacy-permissions-and-data">Privacy, permissions, and data</a></li>
-          <li><a href="#menu-bar-and-updates">Menu bar and updates</a></li>
-          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#release-notes">Release notes</a></li>
+          <li><a href="#get-around">Switching apps and windows</a></li>
+          <li><a href="#while-the-switcher-is-open">Inside the switcher</a></li>
+          <li><a href="#windows-and-previews">Window previews</a></li>
+          <li><a href="#layout-and-display">Layout and appearance</a></li>
+          <li><a href="#badges">Badges and labels</a></li>
+          <li><a href="#settings-reference">Settings, tab by tab</a></li>
+          <li><a href="#privacy-permissions-and-data">Privacy and permissions</a></li>
+          <li><a href="#menu-bar-and-updates">Menu bar, startup, and updates</a></li>
+          <li><a href="#compatibility">Requirements and installation</a></li>
         </ol>
         </details>
       </div>
@@ -149,10 +150,43 @@
       <p class="features-empty" hidden>No features match that search.
         <button class="features-clear" type="button">Clear the search</button></p>
 
-      <section class="mac-window feature-category" id="get-around" aria-labelledby="get-around-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="get-around-title">Get around</h2></div>
+      <!-- Release notes: the biggest changes in each version, newest first,
+           its version and month in its heading. Not a feature category, so
+           the search hides it while a query is active. -->
+      <section class="mac-window release-notes" id="release-notes" aria-labelledby="release-notes-title">
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="release-notes-title">Release notes</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Opening Crossway, moving through items, and completing a selection.</p>
+          <p class="feature-category-lede">The biggest changes in each version.</p>
+
+          <article class="release" id="release-2-1">
+            <h3 class="feature-title"><a href="#release-2-1">Crossway 2.1</a></h3>
+            <p class="release-date">December 2026</p>
+            <ul class="feature-list">
+              <li><strong>Redesigned Exposé.</strong> Every window keeps its own shape at one size, in evened-out rows inside a pane that fits them. Big grids scroll down, and windows join or leave as they open or close.</li>
+              <li><strong>Faster, fresher switching.</strong> Previews are refreshed each time the switcher or Exposé opens. Both appear right on their delay and leave the moment you let go.</li>
+              <li><strong>Sized for every display.</strong> At its default size the app row matches macOS's <kbd>⌘</kbd> <kbd>Tab</kbd> on every display, and previews grow on a large one.</li>
+              <li><strong>New options.</strong> This desktop only, hidden apps' windows, text sizes, sizes up to triple, Under app alignment, and Carousel animation.</li>
+            </ul>
+          </article>
+
+          <article class="release" id="release-2-0">
+            <h3 class="feature-title"><a href="#release-2-0">Crossway 2.0</a></h3>
+            <p class="release-date">September 2026</p>
+            <ul class="feature-list">
+              <li><strong>Custom shortcuts.</strong> Each of the four shortcuts can be changed or switched off on its own, and one switched off goes back to macOS.</li>
+              <li><strong>Preview placement.</strong> Window previews can sit at the left, in the centre, or under the selected app.</li>
+              <li><strong>Timing presets.</strong> Fluid, Fast, and Custom set how quickly the switcher and previews appear, with Exposé timed on its own.</li>
+              <li><strong>Separate sizes.</strong> The app row, the window previews, and each Exposé grid are sized on their own.</li>
+              <li><strong>Update checks.</strong> Check now in Settings, and optional automatic checks. Crossway never downloads or installs anything itself.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="mac-window feature-category" id="get-around" aria-labelledby="get-around-title">
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="get-around-title">Switching apps and windows</h2></div>
+        <div class="window-body">
+          <p class="feature-category-lede">The four shortcuts, and what a tap, a hold, and letting go do.</p>
 
           <article class="feature" id="switch-apps" data-search="cmd tab command tab ⌘ application switcher apps app row">
             <h3 class="feature-title"><a href="#switch-apps">Switch apps</a></h3>
@@ -254,9 +288,9 @@
       </section>
 
       <section class="mac-window feature-category" id="while-the-switcher-is-open" aria-labelledby="while-the-switcher-is-open-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="while-the-switcher-is-open-title">While the switcher is open</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="while-the-switcher-is-open-title">Inside the switcher</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Keyboard and pointer controls available during a switching session.</p>
+          <p class="feature-category-lede">What the keys and the pointer do while the switcher is open.</p>
 
           <article class="feature feature-note" id="session-modifier" data-search="modifier control ctrl command option armed session shortcut letter keys">
             <h3 class="feature-title"><a href="#session-modifier">Session modifiers</a></h3>
@@ -402,9 +436,9 @@
       </section>
 
       <section class="mac-window feature-category" id="windows-and-previews" aria-labelledby="windows-and-previews-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="windows-and-previews-title">Windows and previews</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="windows-and-previews-title">Window previews</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Window tiles, preview timing, and window availability.</p>
+          <p class="feature-category-lede">What each tile shows, and which windows appear.</p>
 
           <article class="feature" id="window-previews" data-search="thumbnails previews tiles strip pictures of windows under the app">
             <h3 class="feature-title"><a href="#window-previews">Window strip</a></h3>
@@ -523,9 +557,9 @@
       </section>
 
       <section class="mac-window feature-category" id="layout-and-display" aria-labelledby="layout-and-display-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="layout-and-display-title">Layout and display</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="layout-and-display-title">Layout and appearance</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Position, size, ordering, displays, and system appearance.</p>
+          <p class="feature-category-lede">Where previews sit, how large they are, their order, and how Crossway looks.</p>
 
           <article class="feature" id="preview-alignment" data-search="alignment left center centre under app carousel glide position of previews fit width">
             <h3 class="feature-title"><a href="#preview-alignment">Preview alignment</a></h3>
@@ -696,9 +730,9 @@
       </section>
 
       <section class="mac-window feature-category" id="badges" aria-labelledby="badges-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="badges-title">Badges</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="badges-title">Badges and labels</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Dock badges in the app row and grid.</p>
+          <p class="feature-category-lede">Dock badges, and the Minimized and Hidden labels.</p>
 
           <article class="feature" id="dock-badges" data-search="badge red count unread notifications dock badge number on icon">
             <h3 class="feature-title"><a href="#dock-badges">App-row badges</a></h3>
@@ -752,9 +786,9 @@
       </section>
 
       <section class="mac-window feature-category" id="settings-reference" aria-labelledby="settings-reference-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="settings-reference-title">Settings reference</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="settings-reference-title">Settings, tab by tab</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">All Settings controls, in window order, with choices and defaults.</p>
+          <p class="feature-category-lede">Every control in the Settings window, in order, with its choices and default.</p>
 
           <article class="feature" id="settings-window" data-search="settings preferences window open settings cmd comma ⌘, tabs general scaling keybindings optional manage footer version donate">
             <h3 class="feature-title"><a href="#settings-window">Settings</a></h3>
@@ -1046,9 +1080,9 @@
       </section>
 
       <section class="mac-window feature-category" id="privacy-permissions-and-data" aria-labelledby="privacy-permissions-and-data-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="privacy-permissions-and-data-title">Privacy, permissions, and data</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="privacy-permissions-and-data-title">Privacy and permissions</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Permissions, window capture, local storage, and network access. See the shorter <a href="../#privacy">Privacy</a> summary on the homepage.</p>
+          <p class="feature-category-lede">What Crossway needs, what it captures, and what it keeps. The homepage has a shorter <a href="../#privacy">Privacy</a> summary.</p>
 
           <article class="feature" id="accessibility-permission" data-search="accessibility permission privacy security system settings trusted grant device control data access">
             <h3 class="feature-title"><a href="#accessibility-permission">Accessibility permission</a></h3>
@@ -1152,9 +1186,9 @@
       </section>
 
       <section class="mac-window feature-category" id="menu-bar-and-updates" aria-labelledby="menu-bar-and-updates-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="menu-bar-and-updates-title">Menu bar and updates</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="menu-bar-and-updates-title">Menu bar, startup, and updates</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Status menu, startup, update checks, and installation.</p>
+          <p class="feature-category-lede">The status menu, opening at login, and how updates work.</p>
 
           <article class="feature" id="menu-bar-only" data-search="menu bar app no dock icon lives in the menu bar icon background">
             <h3 class="feature-title"><a href="#menu-bar-only">Menu bar app</a></h3>
@@ -1221,9 +1255,9 @@
       </section>
 
       <section class="mac-window feature-category" id="compatibility" aria-labelledby="compatibility-title">
-        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="compatibility-title">Compatibility</h2></div>
+        <div class="titlebar"><span class="closebox" aria-hidden="true"></span><h2 class="title" id="compatibility-title">Requirements and installation</h2></div>
         <div class="window-body">
-          <p class="feature-category-lede">Supported systems, processor architectures, and installation.</p>
+          <p class="feature-category-lede">Supported Macs, and how to install Crossway.</p>
 
           <article class="feature" id="compatibility-macos" data-search="macos 14 sonoma 15 sequoia 26 tahoe requirements minimum version supported">
             <h3 class="feature-title"><a href="#compatibility-macos">Supported macOS versions</a></h3>
