@@ -153,6 +153,7 @@
   var entries = [].slice.call(document.querySelectorAll("article.feature"));
   var categories = [].slice.call(document.querySelectorAll("section.feature-category"));
   var groups = [].slice.call(document.querySelectorAll(".settings-tab"));
+  var notes = document.querySelector(".release-notes");
   var links = [].slice.call(document.querySelectorAll(".features-toc-list a[href^='#']"));
   if (!box || !field || !status || !empty || !clearButton || !entries.length) { return; }
 
@@ -220,6 +221,7 @@
     for (i = 0; i < categories.length; i++) {
       show(categories[i], !!categories[i].querySelector("article.feature:not([hidden])"));
     }
+    show(notes, current === "");
     for (i = 0; i < destinations.length; i++) {
       var d = destinations[i];
       show(d.row, !d.target || !d.target.hasAttribute("hidden"));
