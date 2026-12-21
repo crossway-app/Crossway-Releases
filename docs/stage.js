@@ -2774,12 +2774,10 @@
 
      Left alone, the demo demonstrates itself: an autopilot taps the
      same shortcuts a visitor clicks, at a visitor's pace (a little uneven,
-     as a hand is), through eleven scenes that use all four shortcuts. It
-     opens on the film: ⌘Tab along the row to QuickTime, its tile seen
-     playing, and letting go brings the mostly hidden window forward.
-     Then ⌘` brings ONE Terminal window forward and leaves the others as
-     they were, ⌥` walks Terminal's own windows, ⌥Tab walks everything
-     to a Safari window, and so on. Each commit moves one window and its app to the
+     as a hand is), through seven scenes that use all four shortcuts. It
+     opens on ⌘Tab with its previews, then shows the All windows grid
+     about five seconds in, the view a visitor from Windows knows from
+     Alt+Tab, and goes on through ⌘`, ⌥` and the rest. Each commit moves one window and its app to the
      front of the MRU, and the LAST FIVE are ordered so the desktop ends
      EXACTLY where it started: the loop ends in the state it began in and
      runs again from there, with no reset and no jump. Only windows of
@@ -2817,10 +2815,10 @@
        two minimized). That is the desktop it started on. Everything
        before those four is free, which is what leaves the boxes room to
        alternate.
-       1. VIEW APPLICATIONS: ⌘Tab a lap of the row and one more, to
-       Terminal, then ⌘` a lap of its three windows, home to the one in
-       front. Terminal comes forward. */
-    { hold: "cmd", taps: [{ key: "tab", app: "terminal", min: 4 }, { key: "tick", win: "tm1" }] },
+       1. VIEW APPLICATIONS: ⌘Tab to Terminal, its previews opening under
+       it, looked at briefly (`settle`) so the grid follows about five
+       seconds in. Terminal's front window comes forward. */
+    { hold: "cmd", settle: 800, taps: [{ key: "tab", app: "terminal" }] },
     /* 2. VIEW WINDOWS: ⌥Tab, every window, three along to the film. It
        is seen playing in its tile, and letting go brings the mostly
        hidden window forward. */
@@ -2990,7 +2988,7 @@
          scene is over, not sixteen taps of nothing. Only once a tap has
          landed, since the first tap is what puts the modifier down. */
       if (started && keys._held() !== sc.hold) { next(); return; }
-      if (!t) { schedule(letGo, pace.settle); return; }
+      if (!t) { schedule(letGo, sc.settle || pace.settle); return; }
       /* Tapped in the scene's own BOX, so its modifier goes down for it
          exactly as a visitor's click does. A box whose modifier cannot
          be had (⌥ without Crossway) holds nothing, and the guard above
