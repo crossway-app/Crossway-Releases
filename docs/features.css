@@ -160,10 +160,12 @@
 /* The category title bars carry a real h2 (the page's outline needs one),
    drawn exactly like the span the shared sheet expects; the same recipe the
    hero's keys window uses for its own heading. */
-.feature-category .titlebar .title { margin: 0; font-weight: normal; }
+.feature-category .titlebar .title,
+.release-notes .titlebar .title { margin: 0; font-weight: normal; }
 /* The shared sheet centres prose at 74ch inside a window; here the column
    is already a measure, so the body fills it and the tables get the room. */
-.feature-category > .window-body { max-width: none; }
+.feature-category > .window-body,
+.release-notes > .window-body { max-width: none; }
 .feature-category-lede {
   color: var(--muted);
   margin-bottom: 1.2em;
@@ -172,12 +174,16 @@
 /* ---- One feature ---------------------------------------------------- */
 /* Entries are separated by a hairline mixed from the ink, never by boxes:
    a directory is a list, not a grid of cards. */
-.feature {
+.feature,
+.release {
   padding: 16px 0;
   border-top: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
 }
-.feature-category-lede + .feature { border-top: 0; padding-top: 0; }
-.feature:last-child { padding-bottom: 0; }
+.feature-category-lede + .feature,
+.feature-category-lede + .release { border-top: 0; padding-top: 0; }
+.feature:last-child,
+.release:last-child { padding-bottom: 0; }
+.release-date { color: var(--muted); margin: -0.2em 0 0.6em; }
 .feature-title {
   font-family: var(--font-display);
   font-weight: normal;
