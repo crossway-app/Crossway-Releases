@@ -1940,7 +1940,9 @@ pre.cmd {
   font-size: 14px;
   margin-bottom: 10px;
 }
-.footer .links a { color: var(--ink); }
+/* Each link on one line: a link broken across two lines has a box over
+   empty page beside both halves. */
+.footer .links a { color: var(--ink); white-space: nowrap; }
 .footer .links a:visited { color: var(--ink); }
 .footer .fineprint { color: var(--muted); }
 
