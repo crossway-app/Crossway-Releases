@@ -14,11 +14,12 @@
    Titles are disclosure buttons and menus are lists of links (no menu
    roles), so a screen reader hears a list of links. A menu opens when the
    pointer rests on its title, and once one is open the others open as the
-   pointer slides across. A press and drag works too, as on the Mac. A
-   click on the Crossway title goes home at once, the title blinking as a
-   chosen item does, with no menu shown and Home not flashed; its menu
-   opens on a longer rest than the others', on a press dragged down off
-   the bar under it, and on Enter, Space and a tap, which have no hover.
+   pointer slides across. A press and drag works too, as on the Mac, with
+   a mouse or a finger. A click on the Crossway title goes home at once,
+   the title blinking as a chosen item does, with no menu shown and Home
+   not flashed; its menu opens on a longer rest than the others', on a
+   press dragged down off the bar under it, and on Enter, Space and a
+   finger, which have no hover.
 
    A chosen item flashes once while the browser is already following its
    link, so nothing waits for the flash. The browser follows the link
@@ -100,6 +101,17 @@
     return !!t && (t.isContentEditable || t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT");
   }
   function closestEl(t, sel) { return t && t.closest ? t.closest(sel) : null; }
+  /* A pen counts as a finger. Everything else is a mouse, a browser
+     extension's clicks too, which do not say. */
+  function isFinger(e) { return e.pointerType === "touch" || e.pointerType === "pen"; }
+  /* What the pointer of press p is over. A finger's events all name what it
+     landed on. It rolls a little as it lifts, so until it has moved 16px it
+     is still there. */
+  function under(e, p) {
+    if (!p || !p.finger) { return e.target; }
+    p.slid = p.slid || Math.max(Math.abs(e.clientX - p.x), Math.abs(e.clientY - p.y)) > 16;
+    return p.slid ? document.elementFromPoint(e.clientX, e.clientY) || html : p.on;
+  }
 
   /* ---------- building the bar ---------- */
 
@@ -307,15 +319,16 @@
     openedAt: 0,
     openedBy: "",      /* "hover" (resting on a closed bar's title), "mouse"
                           (sliding across from an open menu), "press", "key"
-                          or "tap" */
-    press: null,       /* a mouse button held since a press on a title or panel;
-                          `waits` while a press on the Crossway title has not
-                          opened its menu */
+                          or "click" (one with no press) */
+    press: null,       /* a button or finger down since a press on a title or panel,
+                          with its pointer's id and where it landed; `waits` while
+                          a press on the Crossway title has not opened its menu */
     busy: false,       /* a chosen item is on its way */
     lit: null,         /* the one highlighted item */
-    owner: "",         /* "pointer" or "keys": the device that moved last in
-                          the open menu. Only a menu the pointer owns closes
-                          when the pointer leaves it. */
+    scrolled: 0,       /* where the page was scrolled to as it opened */
+    owner: "",         /* "mouse", "finger" or "keys": the device that moved
+                          last in the open menu. Only a menu the mouse owns
+                          closes when it leaves. */
     switching: false,  /* focus is being moved by this script, not by the visitor */
     ptrInside: false,  /* the mouse is on the bar or an open panel */
     quiet: null        /* a title just closed by a click or Esc: it waits for
@@ -323,8 +336,8 @@
                           again */
   };
   var swallow = null;          /* the rest of a click that closed a menu from outside */
+  var echo = 0;                /* until when the click may come that ends a press handled here */
   var passThrough = null;      /* our own click on the chosen link */
-  var lastType = "";           /* the last pointer's type */
   var overTitle = null;        /* the menu whose title the mouse is over */
   var chooseTimers = [];
 
@@ -377,10 +390,10 @@
     return S.open && f && f.classList && f.classList.contains("menu-item") && S.open.panel.contains(f) ? f : null;
   }
   /* One highlight in a menu, owned by whichever device moved last. The
-     mouse takes it by moving over an item; if the keyboard was in the
-     menu, focus follows the mouse so the next key carries on from there.
+     pointer takes it by moving over an item; if the keyboard was in the
+     menu, focus follows it so the next key carries on from there.
      Off the items, the focused item keeps it, so focus never goes unseen. */
-  function lightByMouse(a) {
+  function lightByPointer(a) {
     if (!a) { light(focusedItem()); return; }
     var f = focusedItem();
     if (f && f !== a) { moveFocus(a); }
@@ -449,6 +462,20 @@
   function hang(m) {
     place(m);
     alignWords(m);
+    trim(m);
+  }
+
+  /* A menu taller than the screen scrolls, under a finger too, and ends
+     halfway down an item, so it is seen to go on. */
+  function trim(m) {
+    var p = m.panel;
+    p.style.maxHeight = "";
+    var tall = p.scrollHeight > p.clientHeight + 1;
+    p.classList.toggle("is-tall", tall);
+    if (!tall) { return; }
+    var halves = items(m).map(function (a) { return a.offsetTop + a.offsetHeight / 2; });
+    var foot = halves.filter(function (y) { return y <= p.clientHeight; }).pop();
+    if (foot) { p.style.maxHeight = foot + p.offsetHeight - p.clientHeight + "px"; }
   }
 
   function isPhone() { return isFolded() || html.clientWidth <= 700; }
@@ -489,8 +516,9 @@
       hang(m);
       m.btn.setAttribute("aria-expanded", "true");
       S.openedAt = now();
+      S.scrolled = window.scrollY;
       S.openedBy = by || "";
-      S.owner = S.openedBy === "key" ? "keys" : "pointer";
+      S.owner = S.press && S.press.finger ? "finger" : by === "key" || by === "click" ? "keys" : "mouse";
     }
     syncPage();
   }
@@ -567,14 +595,15 @@
     if (grace) { clearTimeout(grace); }
     grace = 0;
   }
-  /* The grace is for a pointer leaving its menu. A menu the keyboard is
+  /* The grace is for a mouse leaving its menu. A menu the keyboard is
      driving stays open until Esc, a choice, or focus leaving the nav,
-     however the mouse drifts over the page. */
+     however the mouse drifts over the page; one a finger opened, until a
+     touch elsewhere. */
   function startGrace() {
-    if (grace || !S.open || S.owner !== "pointer") { return; }
+    if (grace || !S.open || S.owner !== "mouse") { return; }
     grace = setTimeout(function () {
       grace = 0;
-      if (!S.busy && !S.press && !S.ptrInside && S.owner === "pointer") { close(); }
+      if (!S.busy && !S.press && !S.ptrInside && S.owner === "mouse") { close(); }
     }, HOVER_GRACE_MS);
   }
 
@@ -648,6 +677,13 @@
        so the jump below still sets the focus starting point last. */
     var f = document.activeElement;
     if (S.open && f && S.open.panel.contains(f)) { moveFocus(S.open.btn); }
+    if (a.target === "_blank" && navigator.userActivation && !navigator.userActivation.isActive) {
+      /* The browser would block the new tab, as Safari on iPhone does for a
+         finger that slid to the item, so the link opens in this one. */
+      location.href = a.href;
+      later(settle, STAY_MS);
+      return;
+    }
     passThrough = a;
     if (url.hash && samePage) {
       a.click();
@@ -710,8 +746,8 @@
   }
 
   function onPointerDown(e) {
-    lastType = e.pointerType || "mouse";
     swallow = null;
+    echo = 0;
     if (!built()) { return; }
     var t = e.target;
     var title = menuOfTitle(t);
@@ -736,24 +772,24 @@
       return;
     }
     if (e.button !== 0) { return; }
-    if (lastType !== "mouse") { return; }     /* touch and pen act on the tap's click */
+    echo = Infinity;
     cancelIntent();
     cancelGrace();
+    var p = S.press = { id: e.pointerId, m: title, wasOpen: true, waits: false, finger: isFinger(e), on: t, x: e.clientX, y: e.clientY, slid: false };
+    if (p.finger) { locs = []; }
     if (title) {
-      var wasOpen = S.open === title;
+      p.wasOpen = S.open === title;
       /* A click soon after resting on the title opened its menu is the
          visitor confirming it, not asking to close it. */
-      if (wasOpen && S.openedBy === "hover" && now() - S.openedAt < HOVER_CLICK_GUARD_MS) { wasOpen = false; }
-      /* On a bar with no menu up, a press on the Crossway title opens
-         nothing yet: if it is a click, it goes home with no menu shown.
-         Its menu opens once the press is dragged down off the bar under
-         it; onto another title, that title's opens (onPointerMove). */
-      var waits = title.app && !S.open;
-      if (S.open !== title && !waits) { cancelAim(); show(title, "press"); }
-      S.press = { id: e.pointerId, m: title, wasOpen: wasOpen, waits: waits };
+      if (p.wasOpen && S.openedBy === "hover" && now() - S.openedAt < HOVER_CLICK_GUARD_MS) { p.wasOpen = false; }
+      /* On a bar with no menu up, a mouse press on the Crossway title
+         opens nothing yet: if it is a click, it goes home with no menu
+         shown. Its menu opens once the press is dragged down off the bar
+         under it; onto another title, that title's opens (onPointerMove). */
+      p.waits = !p.finger && title.app && !S.open;
+      if (S.open !== title && !p.waits) { cancelAim(); show(title, "press"); }
     } else {
-      S.press = { id: e.pointerId, m: null, wasOpen: true };
-      lightByMouse(itemIn(S.open, t));
+      lightByPointer(itemIn(S.open, t));
     }
   }
 
@@ -761,17 +797,18 @@
   function onBar(t) { return nav.contains(t) && !scrim.contains(t); }
 
   function onPointerMove(e) {
-    if (e.pointerType !== "mouse") { return; }
+    /* During a press only its own pointer counts. A finger has no other moves. */
+    if (S.press ? S.press.id !== e.pointerId : isFinger(e)) { return; }
     track(e);
     if (!built()) { return; }
-    var t = e.target;
+    var t = under(e, S.press);
     var title = menuOfTitle(t);
     var inside = onBar(t);
     overTitle = title;
     S.ptrInside = inside;
     if (S.quiet && title !== S.quiet) { S.quiet = null; }
     if (S.busy) { return; }
-    if (S.press && !(e.buttons & 1)) { S.press = null; }   /* a release we never heard */
+    if (S.press && !(e.buttons & 1)) { S.press = null; echo = 0; }   /* a release we never heard */
     if (S.press && S.press.waits) {
       /* A press on the Crossway title, still on the bar: nothing to show
          yet, so a release back on the title still goes home unseen. Off
@@ -783,14 +820,14 @@
       var g = S.press.m.btn.getBoundingClientRect();
       if (!title && e.clientX >= g.left && e.clientX < g.right) { show(S.press.m, "press"); }
     }
-    if (S.open && inside) { S.owner = "pointer"; }
+    if (S.open && inside) { S.owner = isFinger(e) ? "finger" : "mouse"; }
     if (S.press || S.open) {
       var inPanel = !!S.open && S.open.panel.contains(t);
       if (title) {
         if (title !== S.open) { wantSwitch(title, e.clientX, e.clientY); } else { cancelAim(); }
       } else if (inPanel) {
         cancelAim();
-        lightByMouse(itemIn(S.open, t));
+        lightByPointer(itemIn(S.open, t));
       } else if (inside && S.press) {
         /* Over the empty bar while the button is held, System 7 shows no
            menu but stays armed: back on a title, its menu opens. */
@@ -799,7 +836,7 @@
       } else {
         /* Off below the panel: it stays open with nothing highlighted. */
         cancelAim();
-        lightByMouse(null);
+        lightByPointer(null);
       }
       if (S.open && !S.press) {
         if (inside) { cancelGrace(); } else { startGrace(); }
@@ -828,9 +865,10 @@
     if (!S.press || e.pointerId !== S.press.id) { return; }
     var p = S.press;
     S.press = null;
+    echo = now() + 1500;
     cancelAim();
     if (S.busy || !built()) { return; }
-    var t = e.target;
+    var t = under(e, p);
     var title = menuOfTitle(t);
     var inPanel = !!S.open && S.open.panel.contains(t);
     var item = inPanel ? itemIn(S.open, t) : null;
@@ -839,7 +877,7 @@
       return;
     }
     if (title) {
-      if (title === p.m && title.app && !modified(e)) { goHome(title); return; }
+      if (title === p.m && title.app && !p.finger && !modified(e)) { goHome(title); return; }
       if (title === p.m && p.wasOpen && S.open === title) { close(); S.quiet = title; return; }
       if (S.open !== title) { show(title, "press"); }
       return;      /* sticky: a release on a title always leaves its menu open */
@@ -851,13 +889,28 @@
     if (S.open) { close(); }
   }
 
+  /* The browser took the finger, to scroll a tall menu or for a gesture of
+     the phone's own, which leaves no menu up that this press opened. */
   function onPointerCancel(e) {
-    if (S.press && e.pointerId === S.press.id) { S.press = null; cancelAim(); }
+    if (!S.press || e.pointerId !== S.press.id) { return; }
+    var opened = S.press.m && !S.press.wasOpen;
+    S.press = null;
+    echo = 0;
+    cancelAim();
+    if (opened) { close(); } else { lightByPointer(null); }
+  }
+
+  /* A phone's mouse events and click follow the finger's own, and can come
+     once the menu has closed, on whatever was under it. */
+  function late(e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
   }
 
   function onMouseDown(e) {
     if (swallowing()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (!built()) { return; }
+    if (now() < echo && !onBar(e.target)) { late(e); return; }
     if (menuOfTitle(e.target) || closestEl(e.target, ".menu-panel")) { e.preventDefault(); }
   }
 
@@ -871,24 +924,26 @@
     if (!built() || e.type !== "click") { return; }
     var t = e.target;
     var a = closestEl(t, "a.menu-item");
-    /* Enter and Space click with no detail; otherwise the type is the
-       press's. Never the click's own: Safari on iOS (18.2 and later) calls
-       a tap's click "mouse" though its press said "touch" (WebKit bug
-       282988), so every tap on the bar did nothing. */
-    var type = e.detail === 0 ? "" : (lastType || "mouse");
+    if (a && a === passThrough) { passThrough = null; return; }
+    /* A press has done its work by the time its click arrives. Enter and
+       Space click with no detail, and a screen reader may click with no
+       press at all; those act here. Never the click's pointerType: Safari
+       on iOS calls a tap's "mouse" (WebKit bug 282988). */
+    var done = now() < echo && e.detail !== 0;
+    echo = 0;
+    if (done && !onBar(t)) { late(e); return; }
     if (a && nav.contains(a)) {
-      if (a === passThrough) { passThrough = null; return; }
       if (e.button !== 0 || modified(e)) { return; }     /* a new tab or window: the browser's */
       e.preventDefault();
-      if (type === "mouse" || S.busy) { return; }       /* the mouse chose it on release */
+      if (done || S.busy) { return; }
       if (S.open && S.open.panel.contains(a)) { choose(a); }
       return;
     }
     var title = menuOfTitle(t);
     if (title) {
-      if (type === "mouse" || S.busy) { return; }
-      /* Enter or Space, or a tap: toggle. Opening never moves focus. */
-      if (S.open === title) { close(); S.quiet = title; } else { show(title, type ? "tap" : "key"); }
+      if (done || S.busy) { return; }
+      /* Toggle. Opening never moves focus. */
+      if (S.open === title) { close(); S.quiet = title; } else { show(title, e.detail === 0 ? "key" : "click"); }
     }
   }
 
@@ -1020,8 +1075,10 @@
     if (S.open && !S.busy && (widthChanged || (heightChanged && !(coarseQuery && coarseQuery.matches)))) { close(); }
     if (widthChanged) { fit(); } else { fitSoon(); }
   }
+  /* A touch that stops a gliding page can open a menu, and the glide's last
+     few pixels come after it. */
   function onScroll() {
-    if (S.open && !S.busy && isPhone()) { close(); }
+    if (S.open && !S.busy && isPhone() && Math.abs(window.scrollY - S.scrolled) > 8) { close(); }
   }
   /* Back to this page from the browser's cache: the menu left up for the
      trip away comes back closed, and the Crossway title the trip left by
@@ -1042,7 +1099,7 @@
   window.addEventListener("resize", onResize);
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("pageshow", onPageShow);
-  window.addEventListener("blur", function () { if (S.press) { S.press = null; cancelAim(); } });
+  window.addEventListener("blur", function () { if (S.press) { S.press = null; echo = 0; cancelAim(); } });
   document.addEventListener("mouseout", function (e) {
     if (!e.relatedTarget && S.open && !S.press) { S.ptrInside = false; startGrace(); }
   });
