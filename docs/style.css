@@ -1004,11 +1004,16 @@ code, kbd {
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.menubar .lamp:hover, .menubar .lamp:focus-visible {
+.menubar .lamp:active, .menubar .lamp:focus-visible {
   background: var(--ink);
   color: var(--paper);
   outline: none;
+}
+/* Only where a pointer hovers: on a phone it would stay after a tap. */
+@media (hover: hover) {
+  .menubar .lamp:hover { background: var(--ink); color: var(--paper); }
 }
 .lamp-art { display: block; overflow: visible; }
 .lamp-body { fill: currentColor; }
@@ -1080,17 +1085,21 @@ html.hacker .menubar .lamp { opacity: 0.45; }
 /* One row at every width: titles that do not fit fold into the Crossway
    menu (menus.js measures), so the bar never wraps. The phone rules that
    hide the spacer and put the app title on a row of its own are undone
-   here. */
+   here. No overflow clip on the bar, not even sideways: Safari on iPhone
+   then paints only the first strip of an open menu (seen on iOS 26.3 and
+   27.3), and Chrome's phone emulation does not show it. */
 html.menus .menubar {
   flex-wrap: nowrap;
   align-items: stretch;
   gap: 0;
   min-height: calc(34px + var(--border));
   padding: 0 14px 0 6px;
-  overflow-x: clip;
   -webkit-user-select: none;
   user-select: none;
 }
+/* A finger on the bar is for the menus and never scrolls the page. On the
+   cover it does, and closes the menu. */
+html.menus .menubar > :not(.menu-scrim) { touch-action: none; }
 html.menus .menubar > a:not(.apptitle):not(.menu-download) { display: none; }
 html.menus .menubar > .spacer { display: block; flex: 1 1 0; min-width: 0; }
 /* Until the menus are built the app title stands where the Crossway
@@ -1192,6 +1201,7 @@ html.hacker .menubar .menu-title.is-lit { text-shadow: none; }
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  touch-action: none;
   list-style: none;
   background: var(--paper);
   color: var(--ink);
@@ -1204,6 +1214,7 @@ html.hacker .menubar .menu-title.is-lit { text-shadow: none; }
   text-align: left;
   box-shadow: 3px 3px 0 -1.5px var(--ink);
 }
+.menubar .menu-panel.is-tall { touch-action: pan-y; }
 .menubar .menu-panel[hidden] { display: none; }
 .menubar .menu-panel ul,
 .menubar .menu-panel li {
@@ -1299,8 +1310,10 @@ html.hacker .menubar .menu-title.is-lit.is-flashing { text-shadow: inherit; }
   }
 }
 
+/* A finger's size, 44px. */
 @media (pointer: coarse) {
-  .menubar .menu-panel a.menu-item { min-height: 40px; }
+  html.menus .menubar { min-height: calc(44px + var(--border)); }
+  .menubar .menu-panel a.menu-item { min-height: 44px; }
 }
 
 /* The folded bar's one menu: a sheet the screen's width under the bar,
@@ -1343,18 +1356,23 @@ html.hacker .menubar .menu-title.is-lit.is-flashing { text-shadow: inherit; }
 /* The cover over the page while a menu is open (menus.js says why).
    Under the folded bar's sheet it wears the site's dither, lightly, so
    the strip of page left under a short sheet reads as covered, and as
-   the place to tap to close it, and the page under it holds still. */
+   the place to tap to close it, and the page under it holds still. A
+   clear cover stops short of the screen's foot: Safari on iPhone takes
+   one that reaches it for a bar there, and paints a white strip behind
+   its own toolbar. The dithered one reaches it, so its tone carries on
+   under the toolbar. */
 .menubar .menu-scrim {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: 8px;
   top: var(--menubar-height, 35px);
   z-index: -1;
   -webkit-tap-highlight-color: transparent;
 }
 .menubar .menu-scrim[hidden] { display: none; }
 .menubar .menu-scrim.is-dithered {
+  bottom: 0;
   background: repeating-conic-gradient(var(--ink) 0% 25%, transparent 0% 50%) 0 0 / 2px 2px;
   opacity: 0.16;
 }
