@@ -12,10 +12,12 @@
 # and windows on other Spaces are listed too.
 #
 # It is private. Crossway doesn't record or upload anything, and it
-# doesn't save anything to disk except your settings. It has no
-# telemetry and sends no identifiers. It only goes online to check
-# GitHub for new versions, when you ask it to or if you turn on
-# Auto-update.
+# doesn't save anything to disk except your settings, and the new
+# version when you update. It has no telemetry and sends no
+# identifiers. It only goes online to check GitHub for new versions,
+# and to download one when you click Update Now. Auto-update is off
+# by default, so Crossway only checks when you ask. You can turn it
+# on or off in Settings.
 #
 # Every release is signed with an Apple Developer ID certificate
 # and notarized by Apple.
