@@ -53,9 +53,9 @@ Every build is signed with an Apple Developer ID certificate and notarized by Ap
 
 ## Privacy
 
-Crossway doesn't record or upload anything. Nothing is saved to disk except your settings. Window previews live in memory only. There is no telemetry, and Crossway sends no identifiers.
+Crossway doesn't record or upload anything. Nothing is saved to disk except your settings, and the new version when you update. Window previews live in memory only. There is no telemetry, and Crossway sends no identifiers.
 
-Crossway only goes online to check GitHub for new versions. It checks when you ask it to, or on its own if you turn on **Auto-update**.
+Crossway only goes online to check GitHub for new versions, and to download one when you click **Update Now**. **Auto-update** is off by default, so Crossway only checks when you ask. You can turn it on or off in Settings.
 
 ## Troubleshooting
 
@@ -83,14 +83,13 @@ Your Mac is set to open apps from the App Store only. To allow Crossway, open **
 **⌘Tab does nothing.**
 While ⌘Tab is one of its shortcuts, Crossway turns off macOS's own ⌘Tab and turns it back on when it quits. If Crossway was force quit, macOS's ⌘Tab stays off until you open Crossway again.
 
-## Which version am I running?
+## Versions and updates
 
 - **To find the version of a download:** the release title on this page shows it, for example *Crossway 2.1*. Each release also has a copy of the zip named with its version, like `Crossway-2.1.zip`.
 - **To find which version you have:** click the Crossway icon in the menu bar and choose **Settings**. Your version is shown at the bottom of the Settings window. You can also select Crossway in your Applications folder and press ⌘I. The version is listed in the window that opens.
-- **To check if you have the latest version:** click the Crossway icon in the menu bar and choose **Check for Updates**. Crossway tells you whether you have the latest version. If a newer one is out, it offers to download it in your browser. The **Check now** button in **Settings → Manage**, under Updates, does the same.
-- **To have Crossway check for you:** in **Settings → Manage**, turn on **Auto-update** under Updates and choose how often it checks. It is off until you turn it on. When a newer version is out, Crossway tells you, and you download it in your browser yourself.
-
-In Crossway 2.0, Check now and Auto-update are on the General tab, under Startup and updates.
+- **To check if you have the latest version:** click the Crossway icon in the menu bar and choose **Check for Updates**. Crossway tells you whether you have the latest version. The **Check now** button in **Settings → Manage**, under Updates, does the same.
+- **To update:** when a newer version is out, click **Update Now**. If the button says **Download**, as in Crossway 2.1.3 and earlier, click it, unzip the file, quit Crossway, drag the new copy into your Applications folder in place of the old one, and open it.
+- **To have Crossway check for you:** in **Settings → Manage**, turn on **Auto-update** under Updates and choose how often it checks.
 
 ## Terms
 
